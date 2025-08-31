@@ -1,0 +1,25 @@
+package cc.insidious.cosmic.registration.gameplay;
+
+import cc.insidious.cosmic.CosmicPlugin;
+import cc.insidious.cosmic.api.registration.IRegistrationHandler;
+import cc.insidious.cosmic.listener.FallListener;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.event.Listener;
+import org.bukkit.plugin.PluginManager;
+
+import java.util.stream.Stream;
+
+@RequiredArgsConstructor
+public class ListenerRegistrationHandler implements IRegistrationHandler {
+
+    private final CosmicPlugin instance;
+
+    @Override
+    public void registerObjects() {
+        PluginManager manager = this.instance.getServer().getPluginManager();
+        Stream.of(new FallListener(this.instance))
+                .filter(Listener.class::isInstance)
+                .map(Listener.class::cast)
+                .forEach(listener -> manager.registerEvents(listener, this.instance));
+    }
+}

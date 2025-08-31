@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package cc.insidious.cosmic.api.warp;
+
+import "location.proto";
+
+message Warp {
+  string id = 1;
+  cc.insidious.cosmic.utilities.location.Location location = 2;
+  optional string permission = 3;
+  bool active = 4;
+}
