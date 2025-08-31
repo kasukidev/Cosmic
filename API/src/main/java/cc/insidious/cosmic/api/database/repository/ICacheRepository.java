@@ -1,4 +1,4 @@
-package cc.insidious.example.api.database.repository;
+package cc.insidious.cosmic.api.database.repository;
 
 import java.util.Collection;
 import java.util.Optional;

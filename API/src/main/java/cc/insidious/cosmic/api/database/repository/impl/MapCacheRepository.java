@@ -1,6 +1,6 @@
-package cc.insidious.example.api.database.repository.impl;
+package cc.insidious.cosmic.api.database.repository.impl;
 
-import cc.insidious.example.api.database.repository.ICacheRepository;
+import cc.insidious.cosmic.api.database.repository.ICacheRepository;
 
 import java.util.Collection;
 import java.util.Map;

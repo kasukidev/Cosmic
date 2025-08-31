@@ -1,11 +1,10 @@
-package cc.insidious.example.api.database.repository.impl;
+package cc.insidious.cosmic.api.database.repository.impl;
 
-import cc.insidious.example.api.database.repository.ICacheRepository;
+import cc.insidious.cosmic.api.database.repository.ICacheRepository;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
