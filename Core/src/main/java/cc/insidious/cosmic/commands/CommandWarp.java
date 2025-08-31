@@ -15,6 +15,7 @@ import cc.insidious.fethmusmioma.annotation.SubCommand;
 import com.cryptomorin.xseries.XSound;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerTeleportEvent;
 
 import javax.swing.text.html.Option;
 import java.util.Locale;
@@ -41,6 +42,7 @@ public class CommandWarp {
         WarpWrapper warp = warpOpt.get();
         player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &aTeleporting to " + warp.getID() + "!"));
         player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1, 1);
+        player.teleport(LocationUtil.toBukkit(warp.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
     }
 
     @SubCommand(label = "delete", aliases = {"del", "remove"}, parent = "warp", permission = "warp.delete")
