@@ -5,7 +5,6 @@ import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 
 import java.util.Collection;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 public interface IWarpHandler extends ILoadable {

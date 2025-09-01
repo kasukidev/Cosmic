@@ -2,7 +2,6 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
-import cc.insidious.cosmic.api.warp.WarpOuterClass;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.utilities.CC;
@@ -28,24 +27,31 @@ public class CommandWarp {
     }
 
     @Command(label = "warp", aliases = {"warps", "ewarp", "ewarps"})
-    public void executeWarp(Player player, @cc.insidious.fethmusmioma.annotation.Optional(value = "n/a") String name){
+    public void executeWarp(Player player, @cc.insidious.fethmusmioma.annotation.Optional(value = "n/a") String name) {
         Optional<WarpWrapper> wrapperOpt = warpHandler.getFromCache(name);
-        if(wrapperOpt.isPresent()){
-            WarpWrapper warp = wrapperOpt.get();
-            if(warp.getPermission() != null && !player.hasPermission(warp.getPermission())){
-                sendError(player, "&cYou don't have permission to warp to " + warp.getID());
-                return;
-            }
 
-            player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &aWarping to " + warp.getID() + "."));
-            player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
-            player.teleport(LocationUtil.toBukkit(warp.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
+        if (wrapperOpt.isEmpty()) {
+            new WarpMenu(instance).openMenu(player);
             return;
         }
 
-        WarpMenu warpMenu = new WarpMenu(instance);
-        warpMenu.openMenu(player);
+        WarpWrapper warp = wrapperOpt.get();
+
+        if (warp.hasPermission() && !player.hasPermission(warp.getPermission())) {
+            sendError(player, "&cYou don't have permission to warp to " + warp.getID());
+            return;
+        }
+
+        if (!warp.getActive()) {
+            sendError(player, "&cThe warp '" + warp.getID() + "' is temporarily disabled.");
+            return;
+        }
+
+        player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &aWarping to " + warp.getID() + "."));
+        player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
+        player.teleport(LocationUtil.toBukkit(warp.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
     }
+
 
     @SubCommand(label = "delete", aliases = {"del", "remove"}, parent = "warp", permission = "cosmic.warp.delete")
     public void executeDelete(Player player, @Parameter(name = "name") String name){
@@ -79,10 +85,21 @@ public class CommandWarp {
     @SubCommand(label = "setperm", aliases = {"setpermission"}, parent = "warp", permission = "cosmic.warp.setperm")
     public void executeSetPerm(Player player, @Parameter(name = "name") String name, @Parameter(name = "permission") String permission) {
         getWarpOrError(player, name).ifPresent(warp -> {
-            warp.setPermission(permission.toLowerCase()).setChanged(true);
+            warp = warp.setPermission(permission.toLowerCase()).setChanged(true);
             warpHandler.addToCache(warp);
             sendSuccess(player, "&aUpdated the permission of the " + name.toLowerCase() +
                     " warp to " + permission.toLowerCase());
+        });
+    }
+
+    @SubCommand(label = "toggle", aliases = {"disable", "enable"}, parent = "warp", permission = "cosmic.warp.toggle")
+    public void executeToggleWarp(Player player, @Parameter(name = "name") String name){
+        getWarpOrError(player, name).ifPresent(warp -> {
+            boolean newState = !warp.getActive();
+            String stateStr = newState ? "&aenabled" : "&cdisabled";
+            warp = warp.setActive(newState).setChanged(true);
+            warpHandler.addToCache(warp);
+            sendSuccess(player, "&fYou have " + stateStr + " &fthe use of the " + warp.getID() + " warp.");
         });
     }
 

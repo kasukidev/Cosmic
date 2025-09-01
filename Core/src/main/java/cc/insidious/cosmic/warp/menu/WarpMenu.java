@@ -5,22 +5,20 @@ import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.utilities.CC;
-import cc.insidious.cosmic.utilities.item.Itemstack;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
-import cc.insidious.cosmic.utilities.string.StringUtils;
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;
 import com.google.common.collect.Lists;
 import com.samjakob.spigui.buttons.SGButton;
 import com.samjakob.spigui.item.ItemBuilder;
 import com.samjakob.spigui.menu.SGMenu;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -38,8 +36,9 @@ public class WarpMenu {
 
         Collection<WarpWrapper> warps = warpHandler.getAllFromCache();
         warps.stream()
+                .filter(WarpWrapper::getActive)
                 .map(this::getWarpButton)
-                .filter(button -> button != null)
+                .filter(Objects::nonNull)
                 .forEach(warpMenu::addButton);
 
         for (int i = 0; i < 9; i++) {
@@ -78,10 +77,16 @@ public class WarpMenu {
         return new SGButton(item).withListener(event -> {
             Player player = (Player) event.getWhoClicked();
 
-            if (wrapper.getPermission() != null && !player.hasPermission(wrapper.getPermission())) {
+            if (wrapper.hasPermission() && !player.hasPermission(wrapper.getPermission())) {
                 player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cYou don't have permission to warp to " + wrapper.getID()));
                 player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
                 player.closeInventory();
+                return;
+            }
+
+            if(!wrapper.getActive()){
+                player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cThe warp " + wrapper.getID() + " is temporarily disabled."));
+                player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
                 return;
             }
 
