@@ -109,6 +109,7 @@ dependencies {
     annotationProcessor('org.projectlombok:lombok:1.18.36')
     compileOnly('org.projectlombok:lombok:1.18.36')
     compileOnly('org.spigotmc:spigot-api:1.8-R0.1-SNAPSHOT')
+    implementation 'com.samjakob:SpiGUI:1.4.1'
     implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0-SNAPSHOT')
     implementation('cc.insidious.config:spigot:1.0-SNAPSHOT')
     implementation('com.github.cryptomorin:XSeries:13.2.0')

@@ -10,11 +10,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WarpCacheHandler {
     private final Map<String, WarpWrapper> cache = new ConcurrentHashMap<>();
 
-    public void addToCache(WarpWrapper warpWrapper){
-        this.cache.put(warpWrapper.getID(), warpWrapper);
+    public void addToCache(WarpWrapper profileWrapper) {
+        this.cache.put(profileWrapper.getID(), profileWrapper);
     }
 
-    public void removeFromCache(String id){
+    public void removeFromCache(String id) {
         this.cache.remove(id);
     }
 
@@ -22,7 +22,7 @@ public class WarpCacheHandler {
         return Optional.ofNullable(this.cache.get(id));
     }
 
-    public Collection<WarpWrapper> getAllFromCache(){
+    public Collection<WarpWrapper> getAllFromCache() {
         return this.cache.values();
     }
 }

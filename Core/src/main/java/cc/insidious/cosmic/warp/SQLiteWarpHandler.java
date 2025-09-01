@@ -15,11 +15,11 @@ import java.util.stream.Collectors;
 
 public class SQLiteWarpHandler implements IWarpHandler {
     private final WarpCacheHandler warpCacheHandler;
-    private final SQLiteWarpRepository sqliteWarpRepository;
+    private final SQLiteWarpRepository sqLiteWarpRepository;
 
-    public SQLiteWarpHandler(CosmicPlugin instance){
+    public SQLiteWarpHandler(CosmicPlugin instance) {
         this.warpCacheHandler = new WarpCacheHandler();
-        this.sqliteWarpRepository = new SQLiteWarpRepository(instance);
+        this.sqLiteWarpRepository = new SQLiteWarpRepository(instance);
     }
 
     @Override
@@ -44,60 +44,27 @@ public class SQLiteWarpHandler implements IWarpHandler {
 
     @Override
     public void saveToDatabase(WarpWrapper warpWrapper) {
-        this.sqliteWarpRepository.saveToDatabase(warpWrapper.getID(), warpWrapper.getWarp().toByteArray());
+        this.sqLiteWarpRepository.saveToDatabase(warpWrapper.getID(), warpWrapper.getWarp().toByteArray());
     }
 
     @Override
     public void removeFromDatabase(String id) {
-        this.sqliteWarpRepository.removeFromDatabase(id);
+        this.sqLiteWarpRepository.removeFromDatabase(id);
     }
 
     @Override
     public void saveAllToDatabase(Collection<WarpWrapper> warpWrappers) {
         Map<String, byte[]> map = new HashMap<>();
-        for (WarpWrapper warpWrapper : warpWrappers){
+        for (WarpWrapper warpWrapper : warpWrappers) {
             map.put(warpWrapper.getID(), warpWrapper.getWarp().toByteArray());
         }
 
-        this.sqliteWarpRepository.saveBatch(map);
+        this.sqLiteWarpRepository.saveBatch(map);
     }
 
     @Override
     public void removeAllFromDatabase(Collection<String> ids) {
-        this.sqliteWarpRepository.deleteBatch(ids);
-    }
-
-    @Override
-    public void getFromDatabase(String id, Consumer<Optional<WarpWrapper>> consumer) {
-        this.sqliteWarpRepository.getFromDatabase(id, opt -> {
-            if(!opt.isPresent()){
-                consumer.accept(Optional.empty());
-                return;
-            }
-
-            consumer.accept(this.processBytes(opt.get()));
-        });
-    }
-
-    @Override
-    public void getAllFromDatabase(Consumer<Collection<WarpWrapper>> consumer) {
-        this.sqliteWarpRepository.getAllEntriesFromDatabase(list -> consumer.accept(
-                list.stream()
-                        .map(this::processBytes)
-                        .filter(Optional::isPresent)
-                        .map(Optional::get)
-                        .collect(Collectors.toList())
-        ));
-    }
-
-    @Override
-    public void load() {
-        this.getAllFromDatabase(list -> list.forEach(this::addToCache));
-    }
-
-    @Override
-    public void unload() {
-        WarpSaveUtil.processWarpSaving(this);
+        this.sqLiteWarpRepository.deleteBatch(ids);
     }
 
     private Optional<WarpWrapper> processBytes(byte[] input) {
@@ -108,5 +75,40 @@ public class SQLiteWarpHandler implements IWarpHandler {
             exception.printStackTrace();
             return Optional.empty();
         }
+    }
+
+    @Override
+    public void getFromDatabase(String id, Consumer<Optional<WarpWrapper>> consumer) {
+        this.sqLiteWarpRepository.getFromDatabase(
+                id,
+                optional -> {
+                    if (!optional.isPresent()) {
+                        consumer.accept(Optional.empty());
+                        return;
+                    }
+
+                    consumer.accept(this.processBytes(optional.get()));
+                });
+    }
+
+    @Override
+    public void getAllFromDatabase(Consumer<Collection<WarpWrapper>> consumer) {
+        this.sqLiteWarpRepository.getAllEntriesFromDatabase(
+                list -> consumer.accept(
+                        list.stream()
+                                .map(this::processBytes)
+                                .filter(Optional::isPresent)
+                                .map(Optional::get)
+                                .collect(Collectors.toList())));
+    }
+
+    @Override
+    public void load() {
+        this.getAllFromDatabase(list -> list.forEach(this::addToCache));
+    }
+
+    @Override
+    public void unload() {
+        WarpSaveUtil.processWarpSaving(this);
     }
 }

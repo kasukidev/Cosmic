@@ -11,23 +11,23 @@ import java.util.List;
 public class WarpSaveUtil {
     public final int BATCH_SIZE = 100;
     public void processWarpSaving(IWarpHandler warpHandler) {
-        List<WarpWrapper> profileWrappers = new ArrayList<>(warpHandler.getAllFromCache());
-        profileWrappers.removeIf(profileWrapper -> !profileWrapper.hasChanged());
+        List<WarpWrapper> warpWrappers = new ArrayList<>(warpHandler.getAllFromCache());
+        warpWrappers.removeIf(profileWrapper -> !profileWrapper.hasChanged());
 
-        if (profileWrappers.isEmpty()) {
+        if (warpWrappers.isEmpty()) {
             return;
         }
 
-        int size =  profileWrappers.size();
+        int size =  warpWrappers.size();
 
         if (size <= BATCH_SIZE) {
-            processBatch(warpHandler, profileWrappers);
+            processBatch(warpHandler, warpWrappers);
             return;
         }
 
         for (int index = 0; index < size; index += BATCH_SIZE) {
             int end = Math.min(index + BATCH_SIZE, size);
-            List<WarpWrapper> batchList = profileWrappers.subList(index, end);
+            List<WarpWrapper> batchList = warpWrappers.subList(index, end);
             processBatch(warpHandler, batchList);
         }
     }

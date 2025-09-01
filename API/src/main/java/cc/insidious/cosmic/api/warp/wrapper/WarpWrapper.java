@@ -1,6 +1,7 @@
 package cc.insidious.cosmic.api.warp.wrapper;
 
 import cc.insidious.cosmic.api.warp.WarpOuterClass;
+import cc.insidious.cosmic.utilities.item.Itemstack;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -17,8 +18,9 @@ public class WarpWrapper {
         return this.getActive();
     }
 
-    public boolean getPermission(){
-        return this.getPermission();
+
+    public String getPermission(){
+        return this.warp.getPermission();
     }
 
     public LocationOuterClass.Location getLocation(){

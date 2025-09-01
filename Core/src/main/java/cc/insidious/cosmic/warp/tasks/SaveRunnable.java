@@ -17,10 +17,10 @@ public class SaveRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        saveProfiles();
+        saveWarps();
     }
 
-    private void saveProfiles(){
+    private void saveWarps(){
         if(warpHandler == null){
             return;
         }

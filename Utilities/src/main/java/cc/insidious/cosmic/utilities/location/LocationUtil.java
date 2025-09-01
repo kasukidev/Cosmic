@@ -10,9 +10,9 @@ public class LocationUtil {
     public LocationOuterClass.Location fromBukkit(Location location) {
         return LocationOuterClass.Location.newBuilder()
                 .setWorldId(location.getWorld().getName())
-                .setX(location.getBlockX())
-                .setY(location.getBlockY())
-                .setZ(location.getBlockZ())
+                .setX((float) location.getX())
+                .setY((float) location.getY())
+                .setZ((float) location.getZ())
                 .setYaw(location.getYaw())
                 .setPitch(location.getPitch())
                 .build();
@@ -23,8 +23,12 @@ public class LocationUtil {
                 Bukkit.getWorld(location.getWorldId()),
                 location.getX(),
                 location.getY(),
-                location.getZ()
+                location.getZ(),
+                location.getYaw(),
+                location.getPitch()
                 );
+
+
     }
 
     public String toString(Location location) {
