@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 
 public class CommandHeal {
     private final CosmicPlugin instance;
-    private Cooldown cooldown;
+    private final Cooldown cooldown;
 
     public CommandHeal(CosmicPlugin instance) {
         this.instance = instance;
@@ -21,12 +21,16 @@ public class CommandHeal {
     public void executeHeal(Player player){
         if(this.cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.heal.bypass_cooldown")){
             long timeLeft = (int) Math.ceil(cooldown.getRemaining(player.getUniqueId()) / 1000.0);
-            player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cYou are on cooldown! Try again in " +  timeLeft + "s"));
+            player.sendMessage(CC.chat(LangConfig.COOLDOWN_ACTIVE
+                    .replace("%time%", String.valueOf(timeLeft))
+                    .replace("%prefix%", LangConfig.SERVER_PREFIX)
+            ));
             return;
         }
 
         player.setHealth(player.getMaxHealth());
-        player.sendMessage(CC.chat("&e&l/heal: &eYour health has been fully restored."));
+        player.setFireTicks(0);
+        player.sendMessage(CC.chat(LangConfig.HEAL_SUCCESS));
         cooldown.placeOnCooldown(player.getUniqueId(), MainConfig.HEAL_COOLDOWN);
     }
 }

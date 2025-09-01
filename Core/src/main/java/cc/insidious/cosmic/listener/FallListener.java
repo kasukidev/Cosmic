@@ -8,7 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 
 public class FallListener implements Listener {
-    private CosmicPlugin instance;
+    private final CosmicPlugin instance;
 
     public FallListener(CosmicPlugin instance) {
         this.instance = instance;

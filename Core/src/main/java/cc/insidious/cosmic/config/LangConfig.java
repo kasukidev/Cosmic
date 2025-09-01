@@ -8,6 +8,51 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "server_prefix")
     public static String SERVER_PREFIX = "&8[&b&lRavage&d&lPvP&8]";
 
+    @ConfigAnnotation(path = "cooldown_active")
+    public static String COOLDOWN_ACTIVE = "%prefix% &cYou are on cooldown! Try again in %time%s";
+
+    @ConfigAnnotation(path = "heal_success")
+    public static String HEAL_SUCCESS = "&e&l/heal: &eYour health has been fully restored.";
+
+    @ConfigAnnotation(path = "feed_success")
+    public static String FEED_SUCCESS = "&e&l/feed: &eYour hunger has been cleared.";
+
+    @ConfigAnnotation(path = "flight.disabled")
+    public static String FLIGHT_DISABLED = "%prefix% &fYour flight has been &cdisabled&f!";
+
+    @ConfigAnnotation(path = "flight.enabled")
+    public static String FLIGHT_ENABLED = "%prefix% &fYour flight has been &aenabled&f!";
+
+    @ConfigAnnotation(path = "warps.no_permission")
+    public static String NO_WARP_PERMISSION = "%prefix% &cYou don't have permission to warp to %warp%";
+
+    @ConfigAnnotation(path = "warps.disabled")
+    public static String WARP_DISABLED = "%prefix% &cThe warp %warp% is temporarily disabled.";
+
+    @ConfigAnnotation(path = "warps.teleporting")
+    public static String WARP_TELEPORTING = "%prefix% &aWarping to %warp%.";
+
+    @ConfigAnnotation(path = "warps.deleted")
+    public static String WARP_DELETED = "%prefix% &aYou have successfully deleted the %warp% warp!";
+
+    @ConfigAnnotation(path = "warps.location_update")
+    public static String WARP_LOCATION_UPDATED = "%prefix% &aSuccessfully updated the location of the %warp% warp!";
+
+    @ConfigAnnotation(path = "warps.created")
+    public static String WARP_CREATED = "%prefix% &aSuccessfully created a new warp named %warp%.";
+
+    @ConfigAnnotation(path = "warps.permission_updated")
+    public static String WARP_PERMISSION_UPDATED = "%prefix% &aUpdated the permission of the %warp% warp to %perm%";
+
+    @ConfigAnnotation(path = "warps.warp_toggle")
+    public static String WARP_TOGGLE = "%prefix% &fYou have %toggle_state% &fthe use of the %warp% warp.";
+
+    @ConfigAnnotation(path = "warps.warp_not_found")
+    public static String WARP_NOT_FOUND = "%prefix% &cThere is no warp found with the name %warp%.";
+
+
+
+
     public LangConfig(JavaPlugin plugin) {
         super(plugin, "lang");
     }

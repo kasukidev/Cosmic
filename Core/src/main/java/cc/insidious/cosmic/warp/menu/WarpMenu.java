@@ -78,19 +78,29 @@ public class WarpMenu {
             Player player = (Player) event.getWhoClicked();
 
             if (wrapper.hasPermission() && !player.hasPermission(wrapper.getPermission())) {
-                player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cYou don't have permission to warp to " + wrapper.getID()));
+                player.sendMessage(CC.chat(LangConfig.NO_WARP_PERMISSION
+                        .replace("%prefix%", LangConfig.SERVER_PREFIX)
+                        .replace("%warp%", wrapper.getID())
+                ));
                 player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
                 player.closeInventory();
                 return;
             }
 
             if(!wrapper.getActive()){
-                player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cThe warp " + wrapper.getID() + " is temporarily disabled."));
+                player.sendMessage(CC.chat(LangConfig.WARP_DISABLED
+                        .replace("%prefix%", LangConfig.SERVER_PREFIX)
+                        .replace("%warp%", wrapper.getID()))
+                );
                 player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
                 return;
             }
 
-            player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &aWarping to " + wrapper.getID() + "."));
+
+            player.sendMessage(CC.chat(LangConfig.WARP_TELEPORTING
+                    .replace("%prefix%", LangConfig.SERVER_PREFIX)
+                    .replace("%warp%", wrapper.getID()))
+            );
             player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
             player.teleport(LocationUtil.toBukkit(wrapper.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
         });

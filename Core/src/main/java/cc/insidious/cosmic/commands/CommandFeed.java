@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 
 public class CommandFeed {
     private final CosmicPlugin instance;
-    private Cooldown cooldown;
+    private final Cooldown cooldown;
 
     public CommandFeed(CosmicPlugin instance) {
         this.instance = instance;
@@ -21,13 +21,16 @@ public class CommandFeed {
     public void executeFeed(Player player){
         if(this.cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.feed.bypass_cooldown")){
             long timeLeft = (int) Math.ceil(cooldown.getRemaining(player.getUniqueId()) / 1000.0);
-            player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &cYou are on cooldown! Try again in " +  timeLeft + "s"));
+            player.sendMessage(CC.chat(LangConfig.COOLDOWN_ACTIVE
+                    .replace("%time%", String.valueOf(timeLeft))
+                    .replace("%prefix%", LangConfig.SERVER_PREFIX)
+            ));
             return;
         }
 
         player.setFoodLevel(20);
         player.setSaturation(20);
-        player.sendMessage(CC.chat("&e&l/feed: &eYour hunger has been cleared."));
+        player.sendMessage(CC.chat(LangConfig.FEED_SUCCESS));
         cooldown.placeOnCooldown(player.getUniqueId(), MainConfig.FEED_COOLDOWN);
     }
 }

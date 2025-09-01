@@ -17,11 +17,15 @@ public class CommandFly {
     public void executeFly(Player player){
         if(player.getAllowFlight()){
             player.setAllowFlight(false);
-            player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &fYour flight has been &cdisabled&f!"));
+            player.sendMessage(CC.chat(LangConfig.FLIGHT_DISABLED
+                    .replace("%prefix%", LangConfig.SERVER_PREFIX))
+            );
             return;
         }
 
         player.setAllowFlight(true);
-        player.sendMessage(CC.chat(LangConfig.SERVER_PREFIX + " &fYour flight has been &aenabled&f!"));
+        player.sendMessage(CC.chat(LangConfig.FLIGHT_ENABLED
+                .replace("%prefix%", LangConfig.SERVER_PREFIX))
+        );
     }
 }

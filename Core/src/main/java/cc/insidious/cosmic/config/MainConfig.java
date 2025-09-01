@@ -2,7 +2,10 @@ package cc.insidious.cosmic.config;
 
 import cc.insidious.config.Config;
 import cc.insidious.config.annotation.ConfigAnnotation;
+import com.google.common.collect.Lists;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public class MainConfig extends Config {
     @ConfigAnnotation(path = "disable_fall_damage")
@@ -13,6 +16,12 @@ public class MainConfig extends Config {
 
     @ConfigAnnotation(path = "heal_cooldown_ms")
     public static long HEAL_COOLDOWN = 60000;
+
+    @ConfigAnnotation(path = "aliases")
+    public static List<String> ALIASES = Lists.newArrayList(
+            "setwarp:warp set",
+            "delwarp:warp delete"
+    );
 
     public MainConfig(JavaPlugin plugin) {
         super(plugin, "config");
