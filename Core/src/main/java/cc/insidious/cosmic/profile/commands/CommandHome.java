@@ -5,6 +5,7 @@ import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.LangConfig;
+import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.profile.menu.HomeMenu;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -42,7 +43,15 @@ public class CommandHome {
 
     @SubCommand(label = "set", parent = "home")
     public void executeSetHome(Player player, @Parameter(name = "name") String name) {
+
         getProfile(player).ifPresent(profile -> {
+            boolean canProcess = profile.getHomeWrappers().size() >= MainConfig.MAX_HOMES;
+
+            if(!canProcess){
+                StringUtil.sendError(player, LangConfig.MAX_HOMES);
+                return;
+            }
+
             LocationOuterClass.Location loc = LocationUtil.fromBukkit(player.getLocation());
 
             HomeWrapper home = profile.getHomeByName(name)

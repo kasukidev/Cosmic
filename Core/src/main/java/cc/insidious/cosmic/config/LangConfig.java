@@ -70,6 +70,9 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "homes.home_deleted")
     public static String HOME_DELETED = "%prefix% &aHome successfully removed.";
 
+    @ConfigAnnotation(path = "homes.max_homes")
+    public static String MAX_HOMES = "%prefix% &cYou have reached the maximum amount of homes!";
+
     @ConfigAnnotation(path = "spawn.spawn_set")
     public static String SPAWN_SET = "%prefix% &aYou have updated the spawn of %world_name% to your location!";
 
