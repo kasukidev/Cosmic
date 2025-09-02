@@ -67,6 +67,14 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "homes.home_deleted")
     public static String HOME_DELETED = "%prefix% &aHome successfully removed.";
 
+    @ConfigAnnotation(path = "spawn.spawn_set")
+    public static String SPAWN_SET = "%prefix% &aYou have updated the spawn of %world_name% to your location!";
+
+    @ConfigAnnotation(path = "spawn.spawn_world_missing")
+    public static String SPAWN_WORLD_MISSING = "%prefix% &cThe default spawn world is missing! Contact staff if this issue persists.";
+
+    @ConfigAnnotation(path = "spawn.spawn_not_set")
+    public static String SPAWN_NOT_SET = "%prefix% &cThere is no spawn point currently set!";
 
 
 

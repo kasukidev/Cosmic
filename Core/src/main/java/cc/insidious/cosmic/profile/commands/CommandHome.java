@@ -1,4 +1,4 @@
-package cc.insidious.cosmic.commands;
+package cc.insidious.cosmic.profile.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.home.IProfileHandler;

@@ -8,6 +8,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.List;
 
 public class MainConfig extends Config {
+    @ConfigAnnotation(path = "spawn_world_name")
+    public static String SPAWN_WORLD_NAME = "world";
+
     @ConfigAnnotation(path = "disable_fall_damage")
     public static boolean DISABLE_FALL_DAMAGE = true;
 

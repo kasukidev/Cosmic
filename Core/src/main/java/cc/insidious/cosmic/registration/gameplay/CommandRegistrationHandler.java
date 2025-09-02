@@ -2,10 +2,9 @@ package cc.insidious.cosmic.registration.gameplay;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.registration.IRegistrationHandler;
-import cc.insidious.cosmic.commands.CommandFeed;
-import cc.insidious.cosmic.commands.CommandFly;
-import cc.insidious.cosmic.commands.CommandHeal;
-import cc.insidious.cosmic.commands.CommandHome;
+import cc.insidious.cosmic.commands.*;
+import cc.insidious.cosmic.profile.commands.CommandHome;
+import cc.insidious.cosmic.spawn.commands.CommandSpawn;
 import cc.insidious.cosmic.warp.command.CommandWarp;
 import cc.insidious.fethmusmioma.CommandHandler;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +24,8 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
             new CommandFeed(this.instance),
             new CommandHeal(this.instance),
             new CommandWarp(this.instance),
-                    new CommandHome(this.instance))
+                    new CommandHome(this.instance),
+                    new CommandSpawn(this.instance))
             .forEach(commandHandler::registerCommand);
   }
 }

@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package cc.insidious.cosmic.api.spawn;
+
+import "location.proto";
+
+message Spawn {
+  string worldName = 1;
+  cc.insidious.cosmic.utilities.location.Location location = 2;
+}
