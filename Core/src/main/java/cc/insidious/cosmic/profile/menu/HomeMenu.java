@@ -1,10 +1,11 @@
-package cc.insidious.cosmic.menu;
+package cc.insidious.cosmic.profile.menu;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.MainConfig;
+import cc.insidious.cosmic.menu.ConfirmMenu;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import com.cryptomorin.xseries.XMaterial;
 import com.cryptomorin.xseries.XSound;

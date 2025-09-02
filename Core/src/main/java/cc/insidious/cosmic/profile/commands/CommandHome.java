@@ -5,14 +5,13 @@ import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.menu.HomeMenu;
+import cc.insidious.cosmic.profile.menu.HomeMenu;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import cc.insidious.cosmic.util.StringUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
-import com.cryptomorin.xseries.XSound;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;
@@ -27,7 +26,7 @@ public class CommandHome {
         this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
     }
 
-    @Command(label = "profile", aliases = {"homes"})
+    @Command(label = "home", aliases = {"homes"})
     public void executeHome(Player player, @cc.insidious.fethmusmioma.annotation.Optional("unspecified") String name) {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
@@ -41,7 +40,7 @@ public class CommandHome {
         });
     }
 
-    @SubCommand(label = "set", parent = "profile")
+    @SubCommand(label = "set", parent = "home")
     public void executeSetHome(Player player, @Parameter(name = "name") String name) {
         getProfile(player).ifPresent(profile -> {
             LocationOuterClass.Location loc = LocationUtil.fromBukkit(player.getLocation());
@@ -57,7 +56,7 @@ public class CommandHome {
         });
     }
 
-    @SubCommand(label = "delete", parent = "profile")
+    @SubCommand(label = "delete", parent = "home")
     public void executeDeleteHome(Player player, @Parameter(name = "name") String name) {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
