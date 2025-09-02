@@ -1,19 +1,22 @@
 # 🌌 Cosmic
 
-A lightweight, optimized plugin that provides essential commands and utilities for your Minecraft server.  
-Built for **performance, clarity, and customization**.
+**Cosmic** is a lightweight, optimized plugin providing essential commands and utilities for your Minecraft server.  
+Designed for **performance, clarity, and customization**.
+
+---
 
 ## ⚙️ Commands & Permissions
 
 ### 🛠️ Core Commands
 
-| Command | Aliases                       | Permission    | Description                                      |
-|---------|-------------------------------|---------------|--------------------------------------------------|
-| `/fly`  | –                             | `cosmic.fly`  | Toggles flight mode on/off.                      |
-| `/heal` | –                             | `cosmic.heal` | Fully restores health and extinguishes fire.     |
-| `/feed` | –                             | `cosmic.feed` | Restores hunger to full.                         |
-| `/warp` | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp` | Locations players can teleport to around the map |
-| `/home` | `/homes`,                     | `cosmic.home` | Players can set waypoints and teleport to them   |
+| Command  | Aliases                       | Permission     | Description                                            |
+|----------|-------------------------------|----------------|--------------------------------------------------------|
+| `/fly`   | –                             | `cosmic.fly`   | Toggle flight mode on/off.                             |
+| `/heal`  | –                             | `cosmic.heal`  | Fully restore health and extinguish fire.             |
+| `/feed`  | –                             | `cosmic.feed`  | Restore hunger to full.                                |
+| `/warp`  | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp`  | Teleport to predefined locations around the map.      |
+| `/home`  | `/homes`                       | `cosmic.home`  | Set waypoints and teleport to them.                   |
+| `/spawn` | –                             | `cosmic.spawn` | Teleport to global server spawn points.               |
 
 ---
 
@@ -21,36 +24,48 @@ Built for **performance, clarity, and customization**.
 
 #### `/warp`
 
-| Subcommand | Usage Example                | Permission            | Description                             |
-|------------|------------------------------|-----------------------|-----------------------------------------|
-| `delete`   | `/warp delete <name>`        | `cosmic.warp.delete`  | Delete a warp                           |
-| `create`   | `/warp create <name>`        | `cosmic.warp.create`  | Create a warp                           |
-| `setPerm`  | `/warp setperm <permission>` | `cosmic.warp.setperm` | Set a permission required to use a warp |
-| `toggle`   | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Toggle the usability of a warp          |
-| `list`     | `/warp list`                 | `cosmic.warp.list`    | View a list of every warp               |
+| Subcommand | Usage Example                | Permission            | Description                              |
+|------------|------------------------------|-----------------------|------------------------------------------|
+| `create`   | `/warp create <name>`        | `cosmic.warp.create`  | Create a new warp.                        |
+| `delete`   | `/warp delete <name>`        | `cosmic.warp.delete`  | Delete an existing warp.                  |
+| `setPerm`  | `/warp setperm <permission>` | `cosmic.warp.setperm` | Set a permission required to use a warp. |
+| `toggle`   | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Enable or disable a warp.                 |
+| `list`     | `/warp list`                 | `cosmic.warp.list`    | View all available warps.                 |
 
 #### `/home`
 
-| Subcommand | Usage Example         | Permission    | Description   |
-|------------|-----------------------|---------------|---------------|
-| `delete`   | `/home delete <name>` | `cosmic.home` | Delete a home |
-| `set`      | `/home set <name>`    | `cosmic.home` | Set a home    |
+| Subcommand | Usage Example         | Permission    | Description         |
+|------------|----------------------|---------------|-------------------|
+| `set`      | `/home set <name>`    | `cosmic.home` | Set a new home.    |
+| `delete`   | `/home delete <name>` | `cosmic.home` | Delete an existing home. |
 
+#### `/spawn`
+
+| Subcommand | Usage Example          | Permission          | Description                  |
+|------------|-----------------------|-------------------|------------------------------|
+| `set`      | `/spawn set <name>`    | `cosmic.spawn.set` | Set a spawn point for a world. |
 
 ---
 
 ### 🔑 Permission Reference
 
-| Permission                    | Description                  |
-|-------------------------------|------------------------------|
-| `cosmic.fly`                  | Access to `/fly`             |
-| `cosmic.feed`                 | Access to `/feed`            |
-| `cosmic.feed.bypass_cooldown` | Bypass the feed cooldown     |
-| `cosmic.heal`                 | Access to `/heal`            |
-| `cosmic.heal.bypass_cooldown` | Bypass the cooldown on /heal |
-| `cosmic.warp`                 | Access to `/warp <name>`     |
-| `cosmic.warp.delete`          | Access to `/warp delete`     |
-| `cosmic.warp.create`          | Access to `/warp create`     |
-| `cosmic.warp.setperm`         | Access to `/warp setperm`    |
-| `cosmic.warp.toggle`          | Access to `/warp toggle`     |
-| `cosmic.warp.list`            | Access to `/warp list`       |
+| Permission                    | Description                 |
+|-------------------------------|-----------------------------|
+| `cosmic.fly`                  | Access to `/fly`.           |
+| `cosmic.feed`                 | Access to `/feed`.          |
+| `cosmic.feed.bypass_cooldown` | Bypass `/feed` cooldown.    |
+| `cosmic.heal`                 | Access to `/heal`.          |
+| `cosmic.heal.bypass_cooldown` | Bypass `/heal` cooldown.    |
+| `cosmic.warp`                 | Access to `/warp <name>`.   |
+| `cosmic.warp.create`          | Access to `/warp create`.   |
+| `cosmic.warp.delete`          | Access to `/warp delete`.   |
+| `cosmic.warp.setperm`         | Access to `/warp setperm`.  |
+| `cosmic.warp.toggle`          | Access to `/warp toggle`.   |
+| `cosmic.warp.list`            | Access to `/warp list`.     |
+| `cosmic.home`                 | Access to `/home` commands. |
+| `cosmic.spawn`                | Access to `/spawn`.         |
+| `cosmic.spawn.set`            | Access to `/spawn set`.     |
+
+
+
+---
