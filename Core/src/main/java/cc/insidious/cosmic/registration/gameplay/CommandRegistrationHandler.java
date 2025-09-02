@@ -14,18 +14,19 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class CommandRegistrationHandler implements IRegistrationHandler {
 
-  private final CosmicPlugin instance;
+    private final CosmicPlugin instance;
 
-  @Override
-  public void registerObjects() {
-    CommandHandler commandHandler = new CommandHandler(this.instance, "cosmic");
+    @Override
+    public void registerObjects() {
+        CommandHandler commandHandler = new CommandHandler(this.instance, "cosmic");
 
-    Stream.of(new CommandFly(this.instance),
-            new CommandFeed(this.instance),
-            new CommandHeal(this.instance),
-            new CommandWarp(this.instance),
-                    new CommandHome(this.instance),
-                    new CommandSpawn(this.instance))
-            .forEach(commandHandler::registerCommand);
-  }
+        Stream.of(new CommandFly(this.instance),
+                        new CommandFeed(this.instance),
+                        new CommandHeal(this.instance),
+                        new CommandWarp(this.instance),
+                        new CommandHome(this.instance),
+                        new CommandSpawn(this.instance),
+                        new CommandGod(this.instance))
+                .forEach(commandHandler::registerCommand);
+    }
 }

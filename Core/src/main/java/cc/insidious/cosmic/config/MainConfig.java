@@ -27,8 +27,9 @@ public class MainConfig extends Config {
     public static List<String> ALIASES = Lists.newArrayList(
             "setwarp:warp set",
             "delwarp:warp delete",
-            "delhome:home delete",
-            "sethome:home set"
+            "delhome:profile delete",
+            "sethome:profile set",
+            "setspawn:spawn set"
     );
 
     public MainConfig(JavaPlugin plugin) {

@@ -1,13 +1,11 @@
 package cc.insidious.cosmic.profile.listener;
 
 import cc.insidious.cosmic.CosmicPlugin;
-import cc.insidious.cosmic.api.home.IProfileHandler;
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
-import com.cryptomorin.xseries.XSound;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
 
 import java.util.UUID;
 

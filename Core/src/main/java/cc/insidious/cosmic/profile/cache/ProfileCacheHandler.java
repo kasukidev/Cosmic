@@ -1,6 +1,6 @@
 package cc.insidious.cosmic.profile.cache;
 
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 
 import java.util.Collection;
 import java.util.Map;

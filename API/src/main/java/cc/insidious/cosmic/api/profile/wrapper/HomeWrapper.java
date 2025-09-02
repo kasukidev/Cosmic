@@ -1,6 +1,6 @@
-package cc.insidious.cosmic.api.home.wrapper;
+package cc.insidious.cosmic.api.profile.wrapper;
 
-import cc.insidious.cosmic.api.home.HomeOuterClass;
+import cc.insidious.cosmic.api.profile.HomeOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

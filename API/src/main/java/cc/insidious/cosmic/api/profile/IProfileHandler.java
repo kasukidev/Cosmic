@@ -1,7 +1,7 @@
-package cc.insidious.cosmic.api.home;
+package cc.insidious.cosmic.api.profile;
 
 import cc.insidious.cosmic.api.data.ILoadable;
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 
 import java.util.Collection;
 import java.util.Optional;

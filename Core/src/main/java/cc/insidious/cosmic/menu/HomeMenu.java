@@ -1,9 +1,9 @@
 package cc.insidious.cosmic.menu;
 
 import cc.insidious.cosmic.CosmicPlugin;
-import cc.insidious.cosmic.api.home.IProfileHandler;
-import cc.insidious.cosmic.api.home.wrapper.HomeWrapper;
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
+import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import com.cryptomorin.xseries.XMaterial;
@@ -12,7 +12,6 @@ import com.google.common.collect.Lists;
 import com.samjakob.spigui.buttons.SGButton;
 import com.samjakob.spigui.item.ItemBuilder;
 import com.samjakob.spigui.menu.SGMenu;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
@@ -46,7 +45,7 @@ public class HomeMenu {
                         "&7World: &f" + home.getLocation().getWorldId(),
                         "",
                         "&7Left-Click to teleport",
-                        "&7Right-Click to delete home"
+                        "&7Right-Click to delete profile"
                 ))
                 .build()).withListener(event -> {
                     if(event.getClick().equals(ClickType.RIGHT)){

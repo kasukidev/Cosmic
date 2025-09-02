@@ -1,7 +1,7 @@
 package cc.insidious.cosmic.save;
 
 import cc.insidious.cosmic.CosmicPlugin;
-import cc.insidious.cosmic.api.home.IProfileHandler;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.profile.util.ProfileSaveUtil;
 import cc.insidious.cosmic.warp.util.WarpSaveUtil;

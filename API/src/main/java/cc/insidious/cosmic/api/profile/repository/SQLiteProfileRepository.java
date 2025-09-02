@@ -1,4 +1,4 @@
-package cc.insidious.cosmic.api.home.repository;
+package cc.insidious.cosmic.api.profile.repository;
 
 import cc.insidious.cosmic.api.constant.CosmicConstant;
 import cc.insidious.cosmic.api.database.sqlite.AbstractSQLiteRepository;

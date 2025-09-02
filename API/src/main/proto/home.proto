@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package cc.insidious.cosmic.api.home;
+package cc.insidious.cosmic.api.profile;
 import "location.proto";
 
 message Home {

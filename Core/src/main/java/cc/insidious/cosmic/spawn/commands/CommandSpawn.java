@@ -5,6 +5,7 @@ import cc.insidious.cosmic.api.spawn.ISpawnHandler;
 import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
+import cc.insidious.cosmic.util.StringUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -31,13 +32,13 @@ public class CommandSpawn {
     public void executeSpawn(Player player) {
         World world = Bukkit.getWorld(MainConfig.SPAWN_WORLD_NAME);
         if (world == null) {
-            sendError(player, LangConfig.SPAWN_WORLD_MISSING);
+            StringUtil.sendError(player, LangConfig.SPAWN_WORLD_MISSING);
             return;
         }
 
         SpawnWrapper spawn = spawnHandler.getFromCache(MainConfig.SPAWN_WORLD_NAME.toLowerCase()).orElse(null);
         if (spawn == null) {
-            sendError(player, LangConfig.SPAWN_NOT_SET);
+            StringUtil.sendError(player, LangConfig.SPAWN_NOT_SET);
             return;
         }
 
@@ -55,17 +56,7 @@ public class CommandSpawn {
 
         spawnHandler.addToCache(spawn);
 
-        sendSuccess(player, LangConfig.SPAWN_SET.replace("%world_name%", world.getName()));
-    }
-
-    private void sendError(Player player, String message) {
-        player.sendMessage(CC.chat(message.replace("%prefix%", LangConfig.SERVER_PREFIX)));
-        player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
-    }
-
-    private void sendSuccess(Player player, String message) {
-        player.sendMessage(CC.chat(message.replace("%prefix%", LangConfig.SERVER_PREFIX)));
-        player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1, 1);
+        StringUtil.sendSuccess(player, LangConfig.SPAWN_SET.replace("%world_name%", world.getName()));
     }
 
 }

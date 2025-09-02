@@ -1,7 +1,7 @@
 package cc.insidious.cosmic.profile.util;
 
-import cc.insidious.cosmic.api.home.IProfileHandler;
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import lombok.experimental.UtilityClass;
 
 import java.util.ArrayList;

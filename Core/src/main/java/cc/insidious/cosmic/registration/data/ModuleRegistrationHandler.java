@@ -2,7 +2,7 @@ package cc.insidious.cosmic.registration.data;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.CosmicAPI;
-import cc.insidious.cosmic.api.home.IProfileHandler;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.registration.IRegistrationHandler;
 import cc.insidious.cosmic.api.spawn.ISpawnHandler;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
@@ -23,9 +23,9 @@ public class ModuleRegistrationHandler implements IRegistrationHandler {
     @Override
     public void registerObjects() {
         Stream.of(
-                Pair.from(IWarpHandler.class, new SQLiteWarpHandler(this.instance)),
-                Pair.from(IProfileHandler.class, new SQLiteProfileHandler(this.instance)),
-                Pair.from(ISpawnHandler.class, new SQLiteSpawnHandler(this.instance)))
-        .forEachOrdered(pair -> this.cosmicAPI.register(pair.getKey(), pair.getValue()));
+                        Pair.from(IWarpHandler.class, new SQLiteWarpHandler(this.instance)),
+                        Pair.from(IProfileHandler.class, new SQLiteProfileHandler(this.instance)),
+                        Pair.from(ISpawnHandler.class, new SQLiteSpawnHandler(this.instance)))
+                .forEachOrdered(pair -> this.cosmicAPI.register(pair.getKey(), pair.getValue()));
     }
 }

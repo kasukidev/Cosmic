@@ -25,6 +25,9 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "flight.enabled")
     public static String FLIGHT_ENABLED = "%prefix% &fYour flight has been &aenabled&f!";
 
+    @ConfigAnnotation(path = "warps.god_toggle")
+    public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
+
     @ConfigAnnotation(path = "warps.no_permission")
     public static String NO_WARP_PERMISSION = "%prefix% &cYou don't have permission to warp to %warp%";
 
@@ -62,7 +65,7 @@ public class LangConfig extends Config {
     public static String HOME_SET = "%prefix% &aHome set to your current location.";
 
     @ConfigAnnotation(path = "homes.no_home_found")
-    public static String NO_HOME_FOUND = "%prefix% &cThere is no home with the name %name%.";
+    public static String NO_HOME_FOUND = "%prefix% &cThere is no profile with the name %name%.";
 
     @ConfigAnnotation(path = "homes.home_deleted")
     public static String HOME_DELETED = "%prefix% &aHome successfully removed.";

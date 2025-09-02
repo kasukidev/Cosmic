@@ -1,14 +1,14 @@
 package cc.insidious.cosmic.profile.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
-import cc.insidious.cosmic.api.home.IProfileHandler;
-import cc.insidious.cosmic.api.home.wrapper.HomeWrapper;
-import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.profile.IProfileHandler;
+import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
+import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.menu.HomeMenu;
-import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
+import cc.insidious.cosmic.util.StringUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
@@ -27,8 +27,7 @@ public class CommandHome {
         this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
     }
 
-
-    @Command(label = "home", aliases = {"homes"})
+    @Command(label = "profile", aliases = {"homes"})
     public void executeHome(Player player, @cc.insidious.fethmusmioma.annotation.Optional("unspecified") String name) {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
@@ -42,7 +41,7 @@ public class CommandHome {
         });
     }
 
-    @SubCommand(label = "set", parent = "home")
+    @SubCommand(label = "set", parent = "profile")
     public void executeSetHome(Player player, @Parameter(name = "name") String name) {
         getProfile(player).ifPresent(profile -> {
             LocationOuterClass.Location loc = LocationUtil.fromBukkit(player.getLocation());
@@ -54,33 +53,30 @@ public class CommandHome {
             profile = profile.addHome(home).setChanged(true);
             profileHandler.addToCache(profile);
 
-            player.sendMessage(CC.chat(LangConfig.HOME_SET.replace("%prefix%", LangConfig.SERVER_PREFIX)));
-            player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1f, 1f);
+            StringUtil.sendSuccess(player, LangConfig.HOME_SET);
         });
     }
 
-    @SubCommand(label = "delete", parent = "home")
+    @SubCommand(label = "delete", parent = "profile")
     public void executeDeleteHome(Player player, @Parameter(name = "name") String name) {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
             if (!homeOpt.isPresent()) {
-                player.sendMessage(CC.chat(LangConfig.NO_HOME_FOUND.replace("%prefix%", LangConfig.SERVER_PREFIX).replace("%name%", name)));
-                player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1f, 1f);
+                StringUtil.sendError(player, LangConfig.NO_HOME_FOUND.replace("%name%", name));
                 return;
             }
 
             profile = profile.removeHome(homeOpt.get()).setChanged(true);
             profileHandler.addToCache(profile);
-            player.sendMessage(CC.chat(LangConfig.HOME_DELETED.replace("%prefix%", LangConfig.SERVER_PREFIX)));
-            player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1, 1);
+
+            StringUtil.sendSuccess(player, LangConfig.HOME_DELETED);
         });
     }
 
     private Optional<ProfileWrapper> getProfile(Player player) {
         Optional<ProfileWrapper> profileOpt = profileHandler.getFromCache(player.getUniqueId());
         if (!profileOpt.isPresent()) {
-            player.sendMessage(CC.chat(LangConfig.NO_PROFILE_FOUND.replace("%prefix%", LangConfig.SERVER_PREFIX)));
-            player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1f, 1f);
+            StringUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
         }
         return profileOpt;
     }
