@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package cc.insidious.cosmic.api.profile;
+import "home.proto";
+
+message Profile {
+  string uniqueID = 1;
+  repeated cc.insidious.cosmic.api.home.Home home = 2;
+}

@@ -5,7 +5,8 @@ import cc.insidious.cosmic.api.registration.IRegistrationHandler;
 import cc.insidious.cosmic.commands.CommandFeed;
 import cc.insidious.cosmic.commands.CommandFly;
 import cc.insidious.cosmic.commands.CommandHeal;
-import cc.insidious.cosmic.commands.CommandWarp;
+import cc.insidious.cosmic.commands.CommandHome;
+import cc.insidious.cosmic.warp.command.CommandWarp;
 import cc.insidious.fethmusmioma.CommandHandler;
 import lombok.RequiredArgsConstructor;
 
@@ -23,7 +24,8 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
     Stream.of(new CommandFly(this.instance),
             new CommandFeed(this.instance),
             new CommandHeal(this.instance),
-            new CommandWarp(this.instance))
+            new CommandWarp(this.instance),
+                    new CommandHome(this.instance))
             .forEach(commandHandler::registerCommand);
   }
 }

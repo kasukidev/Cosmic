@@ -1,10 +1,9 @@
-package cc.insidious.cosmic.commands;
+package cc.insidious.cosmic.warp.command;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -13,10 +12,13 @@ import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
 import com.cryptomorin.xseries.XSound;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
+import java.util.Collection;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class CommandWarp {
     private final CosmicPlugin instance;
@@ -53,7 +55,7 @@ public class CommandWarp {
                 .replace("%warp%", warp.getID()))
         );
         player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
-        player.teleport(LocationUtil.toBukkit(warp.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
+        instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(warp.getLocation()));
     }
 
 
@@ -111,6 +113,23 @@ public class CommandWarp {
                     .replace("%warp%", warp.getID())
             );
         });
+    }
+
+    @SubCommand(label = "list", parent = "warp", permission = "cosmic.warp.list")
+    public void executeList(Player player) {
+        Collection<WarpWrapper> warps = warpHandler.getAllFromCache();
+
+        if (warps.isEmpty()) {
+            sendError(player, LangConfig.NO_WARPS_AVAILABLE);
+            return;
+        }
+
+        String formattedWarps = warps.stream()
+                .map(warp -> (warp.getActive() ? "&a" : "&c") + warp.getID())
+                .collect(Collectors.joining("&f, "));
+
+        sendSuccess(player, LangConfig.WARP_LIST
+                .replace("%warps%", formattedWarps));
     }
 
     /* ------------------------------

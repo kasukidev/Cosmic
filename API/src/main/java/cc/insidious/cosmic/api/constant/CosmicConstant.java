@@ -13,5 +13,7 @@ public class CosmicConstant {
   public final String NMS_VERSION = Bukkit.getServer().getClass().getPackage().getName().split("\\.")[3];
   public final String SQLITE_DATABASE_NAME = "cosmic-database";
   public final String WARP_TABLE_NAME = "warp";
+  public final String PROFILE_TABLE_NAME = "profiles";
+
 
 }

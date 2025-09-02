@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package cc.insidious.cosmic.api.home;
+import "location.proto";
+
+message Home {
+  string homeName = 1;
+  cc.insidious.cosmic.utilities.location.Location location = 2;
+}
+

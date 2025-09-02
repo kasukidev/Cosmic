@@ -27,11 +27,9 @@ public class LocationUtil {
                 location.getYaw(),
                 location.getPitch()
                 );
-
-
     }
 
     public String toString(Location location) {
-        return location.getBlockX() + ", " + location.getBlockY() + ", " + location.getBlockZ() + ", " + location.getWorld().getName();
+        return location.getBlockX() + "x, " + location.getBlockY() + "y, " + location.getBlockZ() + "z";
     }
 }

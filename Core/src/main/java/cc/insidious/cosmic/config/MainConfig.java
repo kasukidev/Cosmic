@@ -17,10 +17,15 @@ public class MainConfig extends Config {
     @ConfigAnnotation(path = "heal_cooldown_ms")
     public static long HEAL_COOLDOWN = 60000;
 
+    @ConfigAnnotation(path = "max_homes")
+    public static int MAX_HOMES = 10;
+
     @ConfigAnnotation(path = "aliases")
     public static List<String> ALIASES = Lists.newArrayList(
             "setwarp:warp set",
-            "delwarp:warp delete"
+            "delwarp:warp delete",
+            "delhome:home delete",
+            "sethome:home set"
     );
 
     public MainConfig(JavaPlugin plugin) {

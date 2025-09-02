@@ -1,7 +1,6 @@
 syntax = "proto3";
 
 package cc.insidious.cosmic.api.warp;
-
 import "location.proto";
 
 message Warp {

@@ -5,8 +5,10 @@ import cc.insidious.config.annotation.ConfigAnnotation;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class LangConfig extends Config {
-    @ConfigAnnotation(path = "server_prefix")
+    @ConfigAnnotation(path = "server.prefix")
     public static String SERVER_PREFIX = "&8[&b&lRavage&d&lPvP&8]";
+    @ConfigAnnotation(path = "server.no_profile_found")
+    public static String NO_PROFILE_FOUND = "%prefix% &cYou do not have a profile! Contact staff if this issue persist!";
 
     @ConfigAnnotation(path = "cooldown_active")
     public static String COOLDOWN_ACTIVE = "%prefix% &cYou are on cooldown! Try again in %time%s";
@@ -49,6 +51,21 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "warps.warp_not_found")
     public static String WARP_NOT_FOUND = "%prefix% &cThere is no warp found with the name %warp%.";
+
+    @ConfigAnnotation(path = "warps.warp_list")
+    public static String WARP_LIST = "%prefix% &fAvailable warps: [%warps%&f]";
+
+    @ConfigAnnotation(path = "warps.no_warps_available")
+    public static String NO_WARPS_AVAILABLE = "%prefix% &cThere are currently no warps available!";
+
+    @ConfigAnnotation(path = "homes.home_set")
+    public static String HOME_SET = "%prefix% &aHome set to your current location.";
+
+    @ConfigAnnotation(path = "homes.no_home_found")
+    public static String NO_HOME_FOUND = "%prefix% &cThere is no home with the name %name%.";
+
+    @ConfigAnnotation(path = "homes.home_deleted")
+    public static String HOME_DELETED = "%prefix% &aHome successfully removed.";
 
 
 

@@ -1,5 +1,6 @@
 name: Cosmic
 version: 1.0-SNAPSHOT
 api-version: 1.13
-author: "Insidious Development"
+author: "Insidious Development", "KasukiDev", "Scifi9902"
+description: "The essentials plugin of RavagePvP"
 main: cc.insidious.cosmic.CosmicPlugin

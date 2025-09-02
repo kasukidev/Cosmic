@@ -1,0 +1,70 @@
+package cc.insidious.cosmic.menu;
+
+import cc.insidious.cosmic.CosmicPlugin;
+import cc.insidious.cosmic.api.home.IProfileHandler;
+import cc.insidious.cosmic.api.home.wrapper.HomeWrapper;
+import cc.insidious.cosmic.api.home.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.config.MainConfig;
+import cc.insidious.cosmic.utilities.location.LocationUtil;
+import com.cryptomorin.xseries.XMaterial;
+import com.cryptomorin.xseries.XSound;
+import com.google.common.collect.Lists;
+import com.samjakob.spigui.buttons.SGButton;
+import com.samjakob.spigui.item.ItemBuilder;
+import com.samjakob.spigui.menu.SGMenu;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+
+public class HomeMenu {
+    private final CosmicPlugin instance;
+    private final IProfileHandler profileHandler;
+
+
+    public HomeMenu(CosmicPlugin instance) {
+        this.instance = instance;
+        this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
+    }
+
+    public void openMenu(Player player, ProfileWrapper profileWrapper){
+        int totalHomes = profileWrapper.getHomeWrappers().size();
+        SGMenu menu = instance.getSpiGUI().create("Your Homes (" + totalHomes  +"/" + MainConfig.MAX_HOMES + ")", 1);
+        menu.setAutomaticPaginationEnabled(true);
+
+        profileWrapper.getHomeWrappers().forEach(home -> menu.addButton(getHomeButton(player, home, profileWrapper)));
+
+        player.playSound(player.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 0.67F);
+        player.openInventory(menu.getInventory());
+    }
+
+
+    private SGButton getHomeButton(Player player, HomeWrapper home, ProfileWrapper profileWrapper){
+        return new SGButton(new ItemBuilder(XMaterial.GRASS_BLOCK.parseItem())
+                .name("&b&l" + home.getHomeName())
+                .lore(Lists.newArrayList(
+                        "&7Location: &f" + LocationUtil.toString(LocationUtil.toBukkit(home.getLocation())),
+                        "&7World: &f" + home.getLocation().getWorldId(),
+                        "",
+                        "&7Left-Click to teleport",
+                        "&7Right-Click to delete home"
+                ))
+                .build()).withListener(event -> {
+                    if(event.getClick().equals(ClickType.RIGHT)){
+                        player.closeInventory();
+                        new ConfirmMenu(instance, player, "Delete Home",
+                                plr -> deleteHome(plr, home, profileWrapper),
+                                plr -> openMenu(player, profileWrapper));
+                        return;
+                    }
+
+                    player.closeInventory();
+                    instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(home.getLocation()));
+        });
+    }
+
+    private void deleteHome(Player player, HomeWrapper homeWrapper, ProfileWrapper profileWrapper){
+        profileWrapper = profileWrapper.removeHome(homeWrapper).setChanged(true);
+        profileHandler.addToCache(profileWrapper);
+        openMenu(player, profileWrapper);
+    }
+}

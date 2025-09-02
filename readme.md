@@ -7,12 +7,13 @@ Built for **performance, clarity, and customization**.
 
 ### 🛠️ Core Commands
 
-| Command   | Aliases                       | Permission   | Description                                     |
-|-----------|-------------------------------|--------------|-------------------------------------------------|
-| `/fly`    | –                             | `cosmic.fly` | Toggles flight mode on/off.                     |
-| `/heal`   | –                             | `cosmic.heal` | Fully restores health and extinguishes fire.    |
-| `/feed`   | –                             | `cosmic.feed` | Restores hunger to full.                        |
-| `/warp`   | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp` | Locations players can telepor to around the map |
+| Command | Aliases                       | Permission    | Description                                      |
+|---------|-------------------------------|---------------|--------------------------------------------------|
+| `/fly`  | –                             | `cosmic.fly`  | Toggles flight mode on/off.                      |
+| `/heal` | –                             | `cosmic.heal` | Fully restores health and extinguishes fire.     |
+| `/feed` | –                             | `cosmic.feed` | Restores hunger to full.                         |
+| `/warp` | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp` | Locations players can teleport to around the map |
+| `/home` | `/homes`,                     | `cosmic.home` | Players can set waypoints and teleport to them   |
 
 ---
 
@@ -25,20 +26,31 @@ Built for **performance, clarity, and customization**.
 | `delete`   | `/warp delete <name>`        | `cosmic.warp.delete`  | Delete a warp                           |
 | `create`   | `/warp create <name>`        | `cosmic.warp.create`  | Create a warp                           |
 | `setPerm`  | `/warp setperm <permission>` | `cosmic.warp.setperm` | Set a permission required to use a warp |
-| `setPerm`  | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Toggle the usability of a warp          |
+| `toggle`   | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Toggle the usability of a warp          |
+| `list`     | `/warp list`                 | `cosmic.warp.list`    | View a list of every warp               |
+
+#### `/home`
+
+| Subcommand | Usage Example         | Permission    | Description   |
+|------------|-----------------------|---------------|---------------|
+| `delete`   | `/home delete <name>` | `cosmic.home` | Delete a home |
+| `set`      | `/home set <name>`    | `cosmic.home` | Set a home    |
+
+
 ---
 
 ### 🔑 Permission Reference
 
-| Permission                    | Description                        |
-|-------------------------------|------------------------------------|
-| `cosmic.fly`                  | Allows the player to toggle flight |
-| `cosmic.feed`                 | Fills a player’s hunger bar        |
-| `cosmic.feed.bypass_cooldown` | Bypass the feed cooldown           |
-| `cosmic.heal`                 | Fully fill a player’s health bar   |
-| `cosmic.heal.bypass_cooldown` | Bypass the cooldown on /heal       |
-| `cosmic.warp`                 | Base permission for warp command   |
-| `cosmic.warp.delete`          | Access to `/warp delete`           |
-| `cosmic.warp.create`          | Access to `/warp create`           |
-| `cosmic.warp.setperm`         | Access to `/warp setperm`          |
-| `cosmic.warp.toggle`          | Access to `/warp toggle`           |
+| Permission                    | Description                  |
+|-------------------------------|------------------------------|
+| `cosmic.fly`                  | Access to `/fly`             |
+| `cosmic.feed`                 | Access to `/feed`            |
+| `cosmic.feed.bypass_cooldown` | Bypass the feed cooldown     |
+| `cosmic.heal`                 | Access to `/heal`            |
+| `cosmic.heal.bypass_cooldown` | Bypass the cooldown on /heal |
+| `cosmic.warp`                 | Access to `/warp <name>`     |
+| `cosmic.warp.delete`          | Access to `/warp delete`     |
+| `cosmic.warp.create`          | Access to `/warp create`     |
+| `cosmic.warp.setperm`         | Access to `/warp setperm`    |
+| `cosmic.warp.toggle`          | Access to `/warp toggle`     |
+| `cosmic.warp.list`            | Access to `/warp list`       |

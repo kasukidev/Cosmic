@@ -4,6 +4,7 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.registration.IRegistrationHandler;
 import cc.insidious.cosmic.listener.AliasListener;
 import cc.insidious.cosmic.listener.FallListener;
+import cc.insidious.cosmic.profile.listener.ProfileListener;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.PluginManager;
@@ -19,7 +20,8 @@ public class ListenerRegistrationHandler implements IRegistrationHandler {
     public void registerObjects() {
         PluginManager manager = this.instance.getServer().getPluginManager();
         Stream.of(new FallListener(this.instance),
-                new AliasListener(this.instance))
+                new AliasListener(this.instance),
+                new ProfileListener(this.instance))
                 .filter(Listener.class::isInstance)
                 .map(Listener.class::cast)
                 .forEach(listener -> manager.registerEvents(listener, this.instance));

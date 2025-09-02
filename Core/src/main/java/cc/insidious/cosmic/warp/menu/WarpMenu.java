@@ -102,7 +102,7 @@ public class WarpMenu {
                     .replace("%warp%", wrapper.getID()))
             );
             player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
-            player.teleport(LocationUtil.toBukkit(wrapper.getLocation()), PlayerTeleportEvent.TeleportCause.PLUGIN);
+            instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(wrapper.getLocation()));
         });
     }
 
