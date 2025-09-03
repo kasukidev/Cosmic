@@ -4,7 +4,7 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.util.StringUtil;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -13,9 +13,7 @@ import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
 import com.cryptomorin.xseries.XSound;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerTeleportEvent;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -34,7 +32,7 @@ public class CommandWarp {
     public void executeWarp(Player player, @cc.insidious.fethmusmioma.annotation.Optional(value = "n/a") String name) {
         Optional<WarpWrapper> wrapperOpt = warpHandler.getFromCache(name);
 
-        if (wrapperOpt.isEmpty()) {
+        if (!wrapperOpt.isPresent()) {
             new WarpMenu(instance).openMenu(player);
             return;
         }
@@ -42,12 +40,12 @@ public class CommandWarp {
         WarpWrapper warp = wrapperOpt.get();
 
         if (warp.hasPermission() && !player.hasPermission(warp.getPermission())) {
-            StringUtil.sendError(player, LangConfig.NO_WARP_PERMISSION.replace("%warp%", warp.getID()));
+            CosmicUtil.sendError(player, LangConfig.NO_WARP_PERMISSION.replace("%warp%", warp.getID()));
             return;
         }
 
         if (!warp.getActive()) {
-            StringUtil.sendError(player, LangConfig.WARP_DISABLED.replace("%warp%", warp.getID()));
+            CosmicUtil.sendError(player, LangConfig.WARP_DISABLED.replace("%warp%", warp.getID()));
             return;
         }
 
@@ -65,7 +63,7 @@ public class CommandWarp {
         getWarpOrError(player, name).ifPresent(warp -> {
             warpHandler.removeFromCache(warp.getID());
             warpHandler.removeFromDatabase(warp.getID());
-            StringUtil.sendSuccess(player, LangConfig.WARP_DELETED.replace("%warp%", warp.getID()));
+            CosmicUtil.sendSuccess(player, LangConfig.WARP_DELETED.replace("%warp%", warp.getID()));
         });
     }
 
@@ -80,13 +78,13 @@ public class CommandWarp {
                     .setLocation(protoLoc)
                     .setChanged(true);
             warpHandler.addToCache(currentWarp);
-            StringUtil.sendSuccess(player, LangConfig.WARP_LOCATION_UPDATED.replace("%warp%", warp.get().getID()));
+            CosmicUtil.sendSuccess(player, LangConfig.WARP_LOCATION_UPDATED.replace("%warp%", warp.get().getID()));
             return;
         }
 
         WarpWrapper wrapper = WarpWrapper.from(name.toLowerCase(), protoLoc, true).setChanged(true);
         warpHandler.addToCache(wrapper);
-        StringUtil.sendSuccess(player, LangConfig.WARP_CREATED.replace("%warp%", wrapper.getID()));
+        CosmicUtil.sendSuccess(player, LangConfig.WARP_CREATED.replace("%warp%", wrapper.getID()));
     }
 
     @SubCommand(label = "setperm", aliases = {"setpermission"}, parent = "warp", permission = "cosmic.warp.setperm")
@@ -95,7 +93,7 @@ public class CommandWarp {
             warp = warp.setPermission(permission.toLowerCase()).setChanged(true);
             warpHandler.addToCache(warp);
 
-            StringUtil.sendSuccess(player, LangConfig.WARP_PERMISSION_UPDATED
+            CosmicUtil.sendSuccess(player, LangConfig.WARP_PERMISSION_UPDATED
                     .replace("%warp%", warp.getID())
                     .replace("%perm%", permission.toLowerCase())
             );
@@ -109,7 +107,7 @@ public class CommandWarp {
             String stateStr = newState ? "&aenabled" : "&cdisabled";
             warp = warp.setActive(newState).setChanged(true);
             warpHandler.addToCache(warp);
-            StringUtil.sendError(player, LangConfig.WARP_TOGGLE
+            CosmicUtil.sendError(player, LangConfig.WARP_TOGGLE
                     .replace("%toggle_state%", stateStr)
                     .replace("%warp%", warp.getID())
             );
@@ -121,7 +119,7 @@ public class CommandWarp {
         Collection<WarpWrapper> warps = warpHandler.getAllFromCache();
 
         if (warps.isEmpty()) {
-            StringUtil.sendError(player, LangConfig.NO_WARPS_AVAILABLE);
+            CosmicUtil.sendError(player, LangConfig.NO_WARPS_AVAILABLE);
             return;
         }
 
@@ -129,14 +127,14 @@ public class CommandWarp {
                 .map(warp -> (warp.getActive() ? "&a" : "&c") + warp.getID())
                 .collect(Collectors.joining("&f, "));
 
-        StringUtil.sendSuccess(player, LangConfig.WARP_LIST
+        CosmicUtil.sendSuccess(player, LangConfig.WARP_LIST
                 .replace("%warps%", formattedWarps));
     }
 
     private Optional<WarpWrapper> getWarpOrError(Player player, String name) {
         Optional<WarpWrapper> warpOpt = warpHandler.getFromCache(name.toLowerCase());
-        if (warpOpt.isEmpty()) {
-            StringUtil.sendError(player, LangConfig.WARP_NOT_FOUND.replace("%warp%", name.toLowerCase()));
+        if (!warpOpt.isPresent()) {
+            CosmicUtil.sendError(player, LangConfig.WARP_NOT_FOUND.replace("%warp%", name.toLowerCase()));
         }
         return warpOpt;
     }

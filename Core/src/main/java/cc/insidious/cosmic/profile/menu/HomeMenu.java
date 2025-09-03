@@ -51,7 +51,7 @@ public class HomeMenu {
                 .build()).withListener(event -> {
                     if(event.getClick().equals(ClickType.RIGHT)){
                         player.closeInventory();
-                        new ConfirmMenu(instance, player, "Delete Home",
+                        new ConfirmMenu(instance, player, "DELETE HOME",
                                 plr -> deleteHome(plr, home, profileWrapper),
                                 plr -> openMenu(player, profileWrapper));
                         return;

@@ -28,7 +28,9 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
                         new CommandSpawn(this.instance),
                         new CommandGod(this.instance),
                         new CommandFix(this.instance),
-                        new CommandNear(this.instance))
+                        new CommandNear(this.instance),
+                        new CommandGamemode(this.instance),
+                        new CommandClear(this.instance))
                 .forEach(commandHandler::registerCommand);
     }
 }

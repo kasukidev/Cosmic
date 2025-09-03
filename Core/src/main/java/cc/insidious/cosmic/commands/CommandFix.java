@@ -3,7 +3,7 @@ package cc.insidious.cosmic.commands;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
-import cc.insidious.cosmic.util.StringUtil;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.cooldown.Cooldown;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
@@ -25,23 +25,26 @@ public class CommandFix {
     @Command(label = "fix", permission = "cosmic.fix", aliases = {"repair"})
     public void executeFix(Player player) {
         ItemStack item = player.getInventory().getItemInHand();
-        if (!repairItem(item)) return;
+        if (!repairItem(item)){
+            CosmicUtil.sendError(player, LangConfig.FIX_ERROR);
+            return;
+        }
 
-        StringUtil.sendSuccess(player, LangConfig.FIX_SUCCESS);
+        CosmicUtil.sendSuccess(player, LangConfig.FIX_SUCCESS);
     }
 
     @SubCommand(label = "all", parent = "fix", permission = "cosmic.fix_all")
     public void executeFixAll(Player player) {
         if (cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.fix_all.bypass_cooldown")) {
             long timeLeft = (long) Math.ceil(cooldown.getRemaining(player.getUniqueId()) / 1000.0);
-            StringUtil.sendError(player, LangConfig.COOLDOWN_ACTIVE.replace("%time%", String.valueOf(timeLeft)));
+            CosmicUtil.sendError(player, LangConfig.COOLDOWN_ACTIVE.replace("%time%", String.valueOf(timeLeft)));
             return;
         }
 
         Arrays.stream(player.getInventory().getContents()).forEach(this::repairItem);
         Arrays.stream(player.getInventory().getArmorContents()).forEach(this::repairItem);
 
-        StringUtil.sendSuccess(player, LangConfig.FIX_ALL_SUCCESS);
+        CosmicUtil.sendSuccess(player, LangConfig.FIX_ALL_SUCCESS);
         cooldown.placeOnCooldown(player.getUniqueId(), MainConfig.FIX_ALL_COOLDOWN);
     }
 

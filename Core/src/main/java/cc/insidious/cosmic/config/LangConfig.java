@@ -13,11 +13,17 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "cooldown_active")
     public static String COOLDOWN_ACTIVE = "%prefix% &cYou are on cooldown! Try again in %time%s";
 
+    @ConfigAnnotation(path = "no_player_found")
+    public static String NO_PLAYER_FOUND = "%prefix% &cNo player has been found named %player_name%";
+
     @ConfigAnnotation(path = "heal_success")
     public static String HEAL_SUCCESS = "&e&l/heal: &eYour health has been fully restored.";
 
     @ConfigAnnotation(path = "feed_success")
     public static String FEED_SUCCESS = "&e&l/feed: &eYour hunger has been cleared.";
+
+    @ConfigAnnotation(path = "god_toggle")
+    public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
 
     @ConfigAnnotation(path = "flight.disabled")
     public static String FLIGHT_DISABLED = "%prefix% &fYour flight has been &cdisabled&f!";
@@ -25,17 +31,14 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "flight.enabled")
     public static String FLIGHT_ENABLED = "%prefix% &fYour flight has been &aenabled&f!";
 
-    @ConfigAnnotation(path = "fix_success")
+    @ConfigAnnotation(path = "fix.fix_success")
     public static String FIX_SUCCESS = "&e&l/fix: &eYour held item has been repaired.";
 
-    @ConfigAnnotation(path = "fix_error")
-    public static String FIX_ERROR = "%prefix% &cThis item cannot be repaired.";
-
-    @ConfigAnnotation(path = "fix_all_success")
+    @ConfigAnnotation(path = "fix.fix_all_success")
     public static String FIX_ALL_SUCCESS = "&e&l/fix all: &eAll items in your inventory have been repaired.";
 
-    @ConfigAnnotation(path = "warps.god_toggle")
-    public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
+    @ConfigAnnotation(path = "fix.error")
+    public static String FIX_ERROR = "%prefix% &cThis item cannot be repaired.";
 
     @ConfigAnnotation(path = "warps.no_permission")
     public static String NO_WARP_PERMISSION = "%prefix% &cYou don't have permission to warp to %warp%";
@@ -97,6 +100,30 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "near.players_nearby")
     public static String PLAYERS_NEARBY = "&b&l(!) &bThere are &5&l&n%amount%&b player(s) nearby:";
 
+    @ConfigAnnotation(path = "gamemode.gamemode_usage")
+    public static String GAMEMODE_USAGE = "%prefix% &cUsage: /gamemode <survival:creative:adventure> [player]";
+
+    @ConfigAnnotation(path = "gamemode.gamemode_updated")
+    public static String GAMEMODE_UPDATED = "%prefix% &aYour gamemode has been updated to %gamemode%.";
+
+    @ConfigAnnotation(path = "gamemode.other_gamemode_updated")
+    public static String OTHER_GAMEMODE_UPDATED = "%prefix% &aYou have updated %player_name%'s gamemode to %gamemode%.";
+
+    @ConfigAnnotation(path = "clear.cancelling_clear")
+    public static String CANCELLING_CLEAR = "%prefix% &cCancelling pending inventory clear...";
+
+
+    @ConfigAnnotation(path = "clear.inventory_cleared")
+    public static String CLEARING_INVENTORY = "%prefix% &aClearing your inventory...";
+
+    @ConfigAnnotation(path = "clear.clearing_other_inventory")
+    public static String CLEARING_OTHER_INVENTORY = "%prefix% &aYou have cleared %player_name%'s inventory.";
+
+    @ConfigAnnotation(path = "clear.your_inventory_cleared")
+    public static String YOUR_INVENTORY_CLEARED = "%prefix% &aYour inventory has been cleared by %staff_name%.";
+
+    @ConfigAnnotation(path = "clear.no_permission_for_other_inventory")
+    public static String NO_OTHER_CLEAR_PERM = "%prefix% &cYou do not have permission to clear other players inventories!";
 
 
     public LangConfig(JavaPlugin plugin) {

@@ -5,19 +5,14 @@ import cc.insidious.cosmic.api.spawn.ISpawnHandler;
 import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
-import cc.insidious.cosmic.util.StringUtil;
-import cc.insidious.cosmic.utilities.CC;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
-import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
-import com.cryptomorin.xseries.XSound;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-
-import java.util.Optional;
 
 public class CommandSpawn {
     private final CosmicPlugin instance;
@@ -32,13 +27,13 @@ public class CommandSpawn {
     public void executeSpawn(Player player) {
         World world = Bukkit.getWorld(MainConfig.SPAWN_WORLD_NAME);
         if (world == null) {
-            StringUtil.sendError(player, LangConfig.SPAWN_WORLD_MISSING);
+            CosmicUtil.sendError(player, LangConfig.SPAWN_WORLD_MISSING);
             return;
         }
 
         SpawnWrapper spawn = spawnHandler.getFromCache(MainConfig.SPAWN_WORLD_NAME.toLowerCase()).orElse(null);
         if (spawn == null) {
-            StringUtil.sendError(player, LangConfig.SPAWN_NOT_SET);
+            CosmicUtil.sendError(player, LangConfig.SPAWN_NOT_SET);
             return;
         }
 
@@ -56,7 +51,7 @@ public class CommandSpawn {
 
         spawnHandler.addToCache(spawn);
 
-        StringUtil.sendSuccess(player, LangConfig.SPAWN_SET.replace("%world_name%", world.getName()));
+        CosmicUtil.sendSuccess(player, LangConfig.SPAWN_SET.replace("%world_name%", world.getName()));
     }
 
 }

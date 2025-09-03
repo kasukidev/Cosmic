@@ -4,10 +4,13 @@ import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.utilities.CC;
 import com.cryptomorin.xseries.XSound;
 import lombok.experimental.UtilityClass;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.Optional;
+
 @UtilityClass
-public class StringUtil {
+public class CosmicUtil {
 
     public void sendError(Player player, String message) {
         player.sendMessage(CC.chat(message.replace("%prefix%", LangConfig.SERVER_PREFIX)));
@@ -17,5 +20,9 @@ public class StringUtil {
     public void sendSuccess(Player player, String message) {
         player.sendMessage(CC.chat(message.replace("%prefix%", LangConfig.SERVER_PREFIX)));
         player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1, 1);
+    }
+
+    public Optional<Player> getPlayerByName(String name){
+        return Optional.ofNullable(Bukkit.getPlayer(name));
     }
 }

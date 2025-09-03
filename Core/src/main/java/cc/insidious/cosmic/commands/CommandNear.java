@@ -2,7 +2,7 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.util.StringUtil;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.fethmusmioma.annotation.Command;
 import org.bukkit.Bukkit;
@@ -11,7 +11,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
 import java.util.AbstractMap;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -27,7 +26,7 @@ public class CommandNear implements Listener {
     public void executeNear(Player player){
         Map<Player, Integer> nearbyPlayers = getNearbyPlayers(player, player.getLocation());
         if(nearbyPlayers.isEmpty()){
-            StringUtil.sendError(player, LangConfig.NO_PLAYERS_NEARBY);
+            CosmicUtil.sendError(player, LangConfig.NO_PLAYERS_NEARBY);
             return;
         }
 
@@ -35,7 +34,7 @@ public class CommandNear implements Listener {
                 .map(entry -> entry.getKey().getName() + " &B&l(&5" + entry.getValue() + "m&B&l)&f")
                 .collect(Collectors.joining(", "));
 
-        StringUtil.sendSuccess(player, LangConfig.PLAYERS_NEARBY.replace("%amount%", nearbyPlayers.size() + ""));
+        CosmicUtil.sendSuccess(player, LangConfig.PLAYERS_NEARBY.replace("%amount%", nearbyPlayers.size() + ""));
         player.sendMessage(CC.chat(message));
     }
 

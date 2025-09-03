@@ -33,7 +33,11 @@ public class MainConfig extends Config {
             "delhome:profile delete",
             "sethome:profile set",
             "setspawn:spawn set",
-            "fixall:fix all"
+            "fixall:fix all",
+            "gms:gamemode 0",
+            "gmc:gamemode 1",
+            "gma:gamemode 2",
+            "gmsp:gamemode 3"
     );
 
     public MainConfig(JavaPlugin plugin) {

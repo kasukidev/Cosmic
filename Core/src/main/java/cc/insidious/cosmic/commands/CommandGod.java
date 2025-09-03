@@ -4,8 +4,7 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.util.StringUtil;
-import cc.insidious.cosmic.utilities.CC;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import com.cryptomorin.xseries.XSound;
 import org.bukkit.Sound;
@@ -28,7 +27,7 @@ public class CommandGod {
         Optional<ProfileWrapper> optionalProfile = profileHandler.getFromCache(player.getUniqueId());
 
         if (!optionalProfile.isPresent()) {
-            StringUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
+            CosmicUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
             return;
         }
 
@@ -43,6 +42,6 @@ public class CommandGod {
         Sound sound = newState ? XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get() : XSound.BLOCK_LAVA_POP.get();
 
         player.playSound(player.getLocation(), sound, 1, 1);
-        StringUtil.sendSuccess(player, LangConfig.GOD_TOGGLE.replace("%toggle_state%", stateStr));
+        CosmicUtil.sendSuccess(player, LangConfig.GOD_TOGGLE.replace("%toggle_state%", stateStr));
     }
 }

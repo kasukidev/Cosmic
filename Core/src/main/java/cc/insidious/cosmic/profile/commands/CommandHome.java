@@ -9,7 +9,7 @@ import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.profile.menu.HomeMenu;
 import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
-import cc.insidious.cosmic.util.StringUtil;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
@@ -48,7 +48,7 @@ public class CommandHome {
             boolean canProcess = profile.getHomeWrappers().size() >= MainConfig.MAX_HOMES;
 
             if(!canProcess){
-                StringUtil.sendError(player, LangConfig.MAX_HOMES);
+                CosmicUtil.sendError(player, LangConfig.MAX_HOMES);
                 return;
             }
 
@@ -61,7 +61,7 @@ public class CommandHome {
             profile = profile.addHome(home).setChanged(true);
             profileHandler.addToCache(profile);
 
-            StringUtil.sendSuccess(player, LangConfig.HOME_SET);
+            CosmicUtil.sendSuccess(player, LangConfig.HOME_SET);
         });
     }
 
@@ -70,21 +70,21 @@ public class CommandHome {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
             if (!homeOpt.isPresent()) {
-                StringUtil.sendError(player, LangConfig.NO_HOME_FOUND.replace("%name%", name));
+                CosmicUtil.sendError(player, LangConfig.NO_HOME_FOUND.replace("%name%", name));
                 return;
             }
 
             profile = profile.removeHome(homeOpt.get()).setChanged(true);
             profileHandler.addToCache(profile);
 
-            StringUtil.sendSuccess(player, LangConfig.HOME_DELETED);
+            CosmicUtil.sendSuccess(player, LangConfig.HOME_DELETED);
         });
     }
 
     private Optional<ProfileWrapper> getProfile(Player player) {
         Optional<ProfileWrapper> profileOpt = profileHandler.getFromCache(player.getUniqueId());
         if (!profileOpt.isPresent()) {
-            StringUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
+            CosmicUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
         }
         return profileOpt;
     }
