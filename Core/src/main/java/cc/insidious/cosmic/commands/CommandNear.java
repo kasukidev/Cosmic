@@ -10,6 +10,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
+import java.util.AbstractMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -34,7 +35,7 @@ public class CommandNear implements Listener {
                 .map(entry -> entry.getKey().getName() + " &B&l(&5" + entry.getValue() + "m&B&l)&f")
                 .collect(Collectors.joining(", "));
 
-        StringUtil.sendSuccess(player, LangConfig.PLAYERS_NEARBY.replace("%amount%", nearbyPlayers.values().size() + ""));
+        StringUtil.sendSuccess(player, LangConfig.PLAYERS_NEARBY.replace("%amount%", nearbyPlayers.size() + ""));
         player.sendMessage(CC.chat(message));
     }
 
@@ -42,9 +43,11 @@ public class CommandNear implements Listener {
 
     private Map<Player, Integer> getNearbyPlayers(Player player, Location loc) {
         return Bukkit.getOnlinePlayers().stream()
-                .filter(p -> p.getWorld().equals(loc.getWorld()))
-                .filter(p -> p != player)
-                .map(p -> Map.entry(p, (int) p.getLocation().distance(loc)))
+                .filter(p -> p != player && p.getWorld().equals(loc.getWorld()))
+                .map(p -> {
+                    double distanceSquared = p.getLocation().distanceSquared(loc);
+                    return new AbstractMap.SimpleEntry<>(p, (int) Math.sqrt(distanceSquared));
+                })
                 .filter(entry -> entry.getValue() <= 200)
                 .sorted(Map.Entry.comparingByValue())
                 .collect(Collectors.toMap(

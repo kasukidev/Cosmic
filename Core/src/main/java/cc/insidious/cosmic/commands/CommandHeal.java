@@ -6,7 +6,6 @@ import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.cooldown.Cooldown;
 import cc.insidious.fethmusmioma.annotation.Command;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 
 public class CommandHeal {
@@ -29,9 +28,7 @@ public class CommandHeal {
             return;
         }
 
-        double maxHealth = player.getAttribute(Attribute.MAX_HEALTH).getValue();
-
-        player.setHealth(maxHealth);
+        player.setHealth(player.getMaxHealth());
         player.setFireTicks(0);
         player.sendMessage(CC.chat(LangConfig.HEAL_SUCCESS));
         cooldown.placeOnCooldown(player.getUniqueId(), MainConfig.HEAL_COOLDOWN);

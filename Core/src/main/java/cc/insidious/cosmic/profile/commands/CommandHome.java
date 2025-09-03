@@ -69,7 +69,7 @@ public class CommandHome {
     public void executeDeleteHome(Player player, @Parameter(name = "name") String name) {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
-            if (homeOpt.isEmpty()) {
+            if (!homeOpt.isPresent()) {
                 StringUtil.sendError(player, LangConfig.NO_HOME_FOUND.replace("%name%", name));
                 return;
             }
@@ -83,7 +83,7 @@ public class CommandHome {
 
     private Optional<ProfileWrapper> getProfile(Player player) {
         Optional<ProfileWrapper> profileOpt = profileHandler.getFromCache(player.getUniqueId());
-        if (profileOpt.isEmpty()) {
+        if (!profileOpt.isPresent()) {
             StringUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
         }
         return profileOpt;

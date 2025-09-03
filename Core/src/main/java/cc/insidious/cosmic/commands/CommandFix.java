@@ -10,8 +10,6 @@ import cc.insidious.fethmusmioma.annotation.SubCommand;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Arrays;
 
@@ -26,7 +24,7 @@ public class CommandFix {
 
     @Command(label = "fix", permission = "cosmic.fix", aliases = {"repair"})
     public void executeFix(Player player) {
-        ItemStack item = player.getInventory().getItemInMainHand();
+        ItemStack item = player.getInventory().getItemInHand();
         if (!repairItem(item)) return;
 
         StringUtil.sendSuccess(player, LangConfig.FIX_SUCCESS);
@@ -54,17 +52,9 @@ public class CommandFix {
      * @return true if item was repaired, false if invalid
      */
     public boolean repairItem(ItemStack item) {
-        if (item == null || item.getType() == Material.AIR) return false;
+        if (item == null || item.getType() == Material.AIR || item.getDurability() == 0) return false;
 
-        ItemMeta meta = item.getItemMeta();
-        if (meta instanceof Damageable damageable) {
-            if (damageable.getDamage() == 0) return false;
-
-            damageable.setDamage(0);
-            item.setItemMeta(meta);
-            return true;
-        }
-
-        return false;
+        item.setDurability((short) 0);
+        return true;
     }
 }

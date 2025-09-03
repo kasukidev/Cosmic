@@ -27,7 +27,7 @@ public class CommandGod {
     public void execute(Player player) {
         Optional<ProfileWrapper> optionalProfile = profileHandler.getFromCache(player.getUniqueId());
 
-        if (optionalProfile.isEmpty()) {
+        if (!optionalProfile.isPresent()) {
             StringUtil.sendError(player, LangConfig.NO_PROFILE_FOUND);
             return;
         }
@@ -44,6 +44,5 @@ public class CommandGod {
 
         player.playSound(player.getLocation(), sound, 1, 1);
         StringUtil.sendSuccess(player, LangConfig.GOD_TOGGLE.replace("%toggle_state%", stateStr));
-        player.setInvulnerable(newState);
     }
 }
