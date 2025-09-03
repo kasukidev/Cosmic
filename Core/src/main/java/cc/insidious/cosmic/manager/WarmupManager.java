@@ -3,6 +3,7 @@ package cc.insidious.cosmic.manager;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.exp.ExperienceUtil;
+import com.cryptomorin.xseries.XPotion;
 import com.cryptomorin.xseries.XSound;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -36,7 +37,7 @@ public class WarmupManager implements Listener {
         player.sendMessage(CC.chat("&7Decrease this wait time by holding more vanilla XP."));
 
         startWarmup(player, warmupTime, p -> {
-            player.removePotionEffect(PotionEffectType.CONFUSION);
+            player.removePotionEffect(XPotion.NAUSEA.getPotionEffectType());
             p.teleport(targetLoc, PlayerTeleportEvent.TeleportCause.COMMAND);
             p.playSound(p.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 0.67f);
         });
@@ -46,7 +47,7 @@ public class WarmupManager implements Listener {
         cancelWarmup(player);
 
         player.addPotionEffect(new PotionEffect(
-                PotionEffectType.CONFUSION,
+                XPotion.NAUSEA.getPotionEffectType(),
                 11 * 20,
                 0,
                 false,
@@ -65,7 +66,7 @@ public class WarmupManager implements Listener {
         BukkitTask task = warmups.remove(player.getUniqueId());
         if (task != null) {
             task.cancel();
-            player.removePotionEffect(PotionEffectType.CONFUSION);
+            player.removePotionEffect(XPotion.NAUSEA.getPotionEffectType());
         }
     }
 

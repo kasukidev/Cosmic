@@ -25,10 +25,9 @@ public class SpawnListener implements Listener {
 
     @EventHandler
     public void onPlayerRespawn(PlayerRespawnEvent event) {
-        Player player = event.getPlayer();
         Optional<SpawnWrapper> spawnWrapperOpt = spawnHandler.getFromCache(MainConfig.SPAWN_WORLD_NAME.toLowerCase());
 
-        if(!spawnWrapperOpt.isPresent()) return;
+        if(spawnWrapperOpt.isEmpty()) return;
         if(Bukkit.getWorld(MainConfig.SPAWN_WORLD_NAME) == null) return;
 
         event.setRespawnLocation(LocationUtil.toBukkit(spawnWrapperOpt.get().getLocation()));

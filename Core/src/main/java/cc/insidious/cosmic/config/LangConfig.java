@@ -25,6 +25,15 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "flight.enabled")
     public static String FLIGHT_ENABLED = "%prefix% &fYour flight has been &aenabled&f!";
 
+    @ConfigAnnotation(path = "fix_success")
+    public static String FIX_SUCCESS = "&e&l/fix: &eYour held item has been repaired.";
+
+    @ConfigAnnotation(path = "fix_error")
+    public static String FIX_ERROR = "%prefix% &cThis item cannot be repaired.";
+
+    @ConfigAnnotation(path = "fix_all_success")
+    public static String FIX_ALL_SUCCESS = "&e&l/fix all: &eAll items in your inventory have been repaired.";
+
     @ConfigAnnotation(path = "warps.god_toggle")
     public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
 
@@ -81,6 +90,12 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "spawn.spawn_not_set")
     public static String SPAWN_NOT_SET = "%prefix% &cThere is no spawn point currently set!";
+
+    @ConfigAnnotation(path = "near.no_players_nearby")
+    public static String NO_PLAYERS_NEARBY = "&e&l(!) &eThere is no one visible nearby...";
+
+    @ConfigAnnotation(path = "near.players_nearby")
+    public static String PLAYERS_NEARBY = "&b&l(!) &bThere are &5&l&n%amount%&b player(s) nearby:";
 
 
 

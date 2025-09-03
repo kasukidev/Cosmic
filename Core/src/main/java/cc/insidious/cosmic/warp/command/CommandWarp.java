@@ -34,7 +34,7 @@ public class CommandWarp {
     public void executeWarp(Player player, @cc.insidious.fethmusmioma.annotation.Optional(value = "n/a") String name) {
         Optional<WarpWrapper> wrapperOpt = warpHandler.getFromCache(name);
 
-        if (!wrapperOpt.isPresent()) {
+        if (wrapperOpt.isEmpty()) {
             new WarpMenu(instance).openMenu(player);
             return;
         }
@@ -135,7 +135,7 @@ public class CommandWarp {
 
     private Optional<WarpWrapper> getWarpOrError(Player player, String name) {
         Optional<WarpWrapper> warpOpt = warpHandler.getFromCache(name.toLowerCase());
-        if (!warpOpt.isPresent()) {
+        if (warpOpt.isEmpty()) {
             StringUtil.sendError(player, LangConfig.WARP_NOT_FOUND.replace("%warp%", name.toLowerCase()));
         }
         return warpOpt;

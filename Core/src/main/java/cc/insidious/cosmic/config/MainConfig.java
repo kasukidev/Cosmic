@@ -20,6 +20,9 @@ public class MainConfig extends Config {
     @ConfigAnnotation(path = "heal_cooldown_ms")
     public static long HEAL_COOLDOWN = 60000;
 
+    @ConfigAnnotation(path = "fix_all_cooldown_ms")
+    public static long FIX_ALL_COOLDOWN = 60000;
+
     @ConfigAnnotation(path = "max_homes")
     public static int MAX_HOMES = 10;
 
@@ -29,7 +32,8 @@ public class MainConfig extends Config {
             "delwarp:warp delete",
             "delhome:profile delete",
             "sethome:profile set",
-            "setspawn:spawn set"
+            "setspawn:spawn set",
+            "fixall:fix all"
     );
 
     public MainConfig(JavaPlugin plugin) {

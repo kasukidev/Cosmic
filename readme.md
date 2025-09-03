@@ -9,14 +9,17 @@ Designed for **performance, clarity, and customization**.
 
 ### 🛠️ Core Commands
 
-| Command  | Aliases                       | Permission     | Description                                            |
-|----------|-------------------------------|----------------|--------------------------------------------------------|
-| `/fly`   | –                             | `cosmic.fly`   | Toggle flight mode on/off.                             |
-| `/heal`  | –                             | `cosmic.heal`  | Fully restore health and extinguish fire.             |
-| `/feed`  | –                             | `cosmic.feed`  | Restore hunger to full.                                |
-| `/warp`  | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp`  | Teleport to predefined locations around the map.      |
-| `/home`  | `/homes`                       | `cosmic.home`  | Set waypoints and teleport to them.                   |
-| `/spawn` | –                             | `cosmic.spawn` | Teleport to global server spawn points.               |
+| Command  | Aliases                       | Permission     | Description                                      |
+|----------|-------------------------------|----------------|--------------------------------------------------|
+| `/fly`   | –                             | `cosmic.fly`   | Toggle flight mode on/off.                       |
+| `/heal`  | –                             | `cosmic.heal`  | Fully restore health and extinguish fire.        |
+| `/feed`  | –                             | `cosmic.feed`  | Restore hunger to full.                          |
+| `/warp`  | `/warps`, `/ewarp`, `/ewarps` | `cosmic.warp`  | Teleport to predefined locations around the map. |
+| `/home`  | `/homes`                      | `cosmic.home`  | Set waypoints and teleport to them.              |
+| `/spawn` | –                             | `cosmic.spawn` | Teleport to global server spawn points.          |
+| `/god`   | –                             | `cosmic.god`   | Enable 'god mode' where you take no damage       |
+| `/fix`   | –                             | `cosmic.fix`   | Fix an items durability                          |
+| `/near`  | –                             | `cosmic.near`  | View nearby players                              |
 
 ---
 
@@ -26,11 +29,11 @@ Designed for **performance, clarity, and customization**.
 
 | Subcommand | Usage Example                | Permission            | Description                              |
 |------------|------------------------------|-----------------------|------------------------------------------|
-| `create`   | `/warp create <name>`        | `cosmic.warp.create`  | Create a new warp.                        |
-| `delete`   | `/warp delete <name>`        | `cosmic.warp.delete`  | Delete an existing warp.                  |
+| `create`   | `/warp create <name>`        | `cosmic.warp.create`  | Create a new warp.                       |
+| `delete`   | `/warp delete <name>`        | `cosmic.warp.delete`  | Delete an existing warp.                 |
 | `setPerm`  | `/warp setperm <permission>` | `cosmic.warp.setperm` | Set a permission required to use a warp. |
-| `toggle`   | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Enable or disable a warp.                 |
-| `list`     | `/warp list`                 | `cosmic.warp.list`    | View all available warps.                 |
+| `toggle`   | `/warp toggle <name>`        | `cosmic.warp.toggle`  | Enable or disable a warp.                |
+| `list`     | `/warp list`                 | `cosmic.warp.list`    | View all available warps.                |
 
 #### `/home`
 
@@ -45,27 +48,37 @@ Designed for **performance, clarity, and customization**.
 |------------|-----------------------|-------------------|------------------------------|
 | `set`      | `/spawn set <name>`    | `cosmic.spawn.set` | Set a spawn point for a world. |
 
+#### `/fix`
+
+| Subcommand | Usage Example | Permission       | Description                                                |
+|------------|---------------|------------------|------------------------------------------------------------|
+| `all`      | `/fix all`    | `cosmic.fix_all` | Fix all of the items/armor a player has in their inventory |
+
 ---
 
 ### 🔑 Permission Reference
 
-| Permission                    | Description                 |
-|-------------------------------|-----------------------------|
-| `cosmic.fly`                  | Access to `/fly`.           |
-| `cosmic.feed`                 | Access to `/feed`.          |
-| `cosmic.feed.bypass_cooldown` | Bypass `/feed` cooldown.    |
-| `cosmic.heal`                 | Access to `/heal`.          |
-| `cosmic.heal.bypass_cooldown` | Bypass `/heal` cooldown.    |
-| `cosmic.warp`                 | Access to `/warp <name>`.   |
-| `cosmic.warp.create`          | Access to `/warp create`.   |
-| `cosmic.warp.delete`          | Access to `/warp delete`.   |
-| `cosmic.warp.setperm`         | Access to `/warp setperm`.  |
-| `cosmic.warp.toggle`          | Access to `/warp toggle`.   |
-| `cosmic.warp.list`            | Access to `/warp list`.     |
-| `cosmic.home`                 | Access to `/home` commands. |
-| `cosmic.spawn`                | Access to `/spawn`.         |
-| `cosmic.spawn.set`            | Access to `/spawn set`.     |
-
+| Permission                       | Description                 |
+|----------------------------------|-----------------------------|
+| `cosmic.fly`                     | Access to `/fly`.           |
+| `cosmic.feed`                    | Access to `/feed`.          |
+| `cosmic.feed.bypass_cooldown`    | Bypass `/feed` cooldown.    |
+| `cosmic.heal`                    | Access to `/heal`.          |
+| `cosmic.heal.bypass_cooldown`    | Bypass `/heal` cooldown.    |
+| `cosmic.warp`                    | Access to `/warp <name>`.   |
+| `cosmic.warp.create`             | Access to `/warp create`.   |
+| `cosmic.warp.delete`             | Access to `/warp delete`.   |
+| `cosmic.warp.setperm`            | Access to `/warp setperm`.  |
+| `cosmic.warp.toggle`             | Access to `/warp toggle`.   |
+| `cosmic.warp.list`               | Access to `/warp list`.     |
+| `cosmic.home`                    | Access to `/home` commands. |
+| `cosmic.spawn`                   | Access to `/spawn`.         |
+| `cosmic.spawn.set`               | Access to `/spawn set`.     |
+| `cosmic.god`                     | Access to `/god`.           |
+| `cosmic.near`                    | Access to `/near`.          |
+| `cosmic.fix`                     | Access to `/fix`.           |
+| `cosmic.fix_all`                 | Access to `/fix all`.       |
+| `cosmic.fix_all.bypass_cooldown` | Bypass `/fix all` cooldown  |
 
 
 ---
