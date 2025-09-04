@@ -2,7 +2,10 @@ package cc.insidious.cosmic.config;
 
 import cc.insidious.config.Config;
 import cc.insidious.config.annotation.ConfigAnnotation;
+import com.google.common.collect.Lists;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public class LangConfig extends Config {
     @ConfigAnnotation(path = "server.prefix")
@@ -124,6 +127,32 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "clear.no_permission_for_other_inventory")
     public static String NO_OTHER_CLEAR_PERM = "%prefix% &cYou do not have permission to clear other players inventories!";
+
+    @ConfigAnnotation(path = "tpa.tpa_request")
+    public static List<String> TPA_RECEIVED = Lists.newArrayList(
+            "&3&l[/TPA] %sender_name% &b&lhas requested to teleport to you.",
+            "&bTo teleport, type &a/tpaccept %sender_name%",
+            "&bTo deny this request, type &c/tpdeny",
+            "&bThis request will timeout after &n%expire_time%&b seconds."
+    );
+
+    @ConfigAnnotation(path = "tpa.request_already_pending")
+    public static String TPA_REQUEST_ALREADY_PENDING = "&c&l(!) &cYou already have a pending teleport request to %player_name%!";
+
+    @ConfigAnnotation(path = "tpa.tpa_sent")
+    public static String TPA_SENT = "%prefix% &aYou have sent a teleportation request to %player_name%!";
+
+    @ConfigAnnotation(path = "tpa.no_pending_request")
+    public static String NO_PENDING_TP_REQUEST = "%prefix% &cYou do not have a pending request.";
+
+    @ConfigAnnotation(path = "tpa.receiver_request_acceppted")
+    public static String RECEIVER_TP_REQUEST_ACCEPTED = "%prefix% &a%player_name% has accepted your teleport request.";
+
+    @ConfigAnnotation(path = "tpa.sender_request_accepted")
+    public static String SENDER_TP_REQUEST_ACCEPTED = "%prefix% &aTeleport request accepted.";
+
+    @ConfigAnnotation(path = "tpa.no_requests_to_self")
+    public static String  NO_TP_REQUESTS_TO_SELF = "%prefix% &cYou may not send yourself teleport requests.";
 
 
     public LangConfig(JavaPlugin plugin) {

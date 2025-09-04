@@ -23,12 +23,12 @@ import java.util.function.Consumer;
 
 public class WarmupManager implements Listener {
 
-    private final CosmicPlugin plugin;
+    private final CosmicPlugin instance;
     private final Map<UUID, BukkitTask> warmups = new ConcurrentHashMap<>();
 
-    public WarmupManager(CosmicPlugin plugin) {
-        this.plugin = plugin;
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+    public WarmupManager(CosmicPlugin instance) {
+        this.instance = instance;
+        instance.getServer().getPluginManager().registerEvents(this, instance);
     }
 
     public void beginTeleportWarmup(Player player, Location targetLoc) {
@@ -54,7 +54,7 @@ public class WarmupManager implements Listener {
                 false
         ));
 
-        BukkitTask task = plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+        BukkitTask task = instance.getServer().getScheduler().runTaskLater(instance, () -> {
             warmups.remove(player.getUniqueId());
             onComplete.accept(player);
         }, (long) (seconds * 20));

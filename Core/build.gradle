@@ -121,6 +121,7 @@ dependencies {
     implementation('org.xerial:sqlite-jdbc:3.47.0.0')
     implementation('com.github.ben-manes.caffeine:caffeine:2.9.3')
     implementation('com.google.guava:guava:33.4.8-jre')
+    implementation("net.jodah:expiringmap:0.5.11")
     implementation project(':API')
     implementation project(':Utilities')
 }

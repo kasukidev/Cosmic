@@ -33,7 +33,8 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
                         new CommandClear(this.instance),
                         new CommandCraft(this.instance),
                         new CommandTrash(this.instance),
-                        new CommandInvsee(this.instance))
+                        new CommandInvsee(this.instance),
+                        new CommandTpa(this.instance))
                 .forEach(commandHandler::registerCommand);
     }
 }
