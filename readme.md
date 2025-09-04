@@ -21,7 +21,10 @@ Designed for **performance, clarity, and customization**.
 | `/fix`      | –                             | `cosmic.fix`      | Fix an items durability                          |
 | `/near`     | –                             | `cosmic.near`     | View nearby players                              |
 | `/gamemode` | –                             | `cosmic.gamemode` | Change a players gamemode                        |
-| `/clear`    | –                             | `cosmic.gamemode` | Clear your or another players inventory          |
+| `/clear`    | –                             | `cosmic.clear`    | Clear your or another players inventory          |
+| `/trash`    | –                             | `cosmic.trash`    | Open a disposal menu                             |
+| `/craft`    | –                             | `cosmic.craft`    | Open a crafting table                            |
+| `/invsee`   | –                             | `cosmic.invsee`   | View a players inventory                         |
 
 ---
 
@@ -98,4 +101,7 @@ Designed for **performance, clarity, and customization**.
 | `cosmic.gamemode.spectator`      | Access to `/gamemode sp`.    |
 | `cosmic.clear`                   | Access to `/clear`.          |
 | `cosmic.clear.others`            | Access to `/clear <player>`. |
+| `cosmic.trash`                   | Access to `/trash`.          |
+| `cosmic.craft`                   | Access to `/craft`.          |
+| `cosmic.invsee`                  | Access to `/invsee`.         |
 ---

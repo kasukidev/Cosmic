@@ -32,7 +32,8 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
                         new CommandGamemode(this.instance),
                         new CommandClear(this.instance),
                         new CommandCraft(this.instance),
-                        new CommandTrash(this.instance))
+                        new CommandTrash(this.instance),
+                        new CommandInvsee(this.instance))
                 .forEach(commandHandler::registerCommand);
     }
 }
