@@ -18,10 +18,10 @@ public class CommandInvsee {
     }
 
     @Command(label = "invsee", permission = "cosmic.invsee", aliases = {"openinv"})
-    public void executeInvsee(Player sender, @Parameter(name = "target") String name){
+    public void executeInvsee(Player sender, @Parameter(name = "target") String name) {
         Optional<Player> playerOpt = CosmicUtil.getPlayerByName(name);
 
-        if(!playerOpt.isPresent()  || !playerOpt.get().isOnline()){
+        if (!playerOpt.isPresent() || !playerOpt.get().isOnline()) {
             CosmicUtil.sendError(sender, LangConfig.NO_PLAYER_FOUND.replace("%player_name%", name));
             return;
         }

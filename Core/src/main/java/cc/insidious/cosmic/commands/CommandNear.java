@@ -23,9 +23,9 @@ public class CommandNear implements Listener {
     }
 
     @Command(label = "near", aliases = {"nearby"}, permission = "cosmic.near")
-    public void executeNear(Player player){
+    public void executeNear(Player player) {
         Map<Player, Integer> nearbyPlayers = getNearbyPlayers(player, player.getLocation());
-        if(nearbyPlayers.isEmpty()){
+        if (nearbyPlayers.isEmpty()) {
             CosmicUtil.sendError(player, LangConfig.NO_PLAYERS_NEARBY);
             return;
         }
@@ -37,7 +37,6 @@ public class CommandNear implements Listener {
         CosmicUtil.sendSuccess(player, LangConfig.PLAYERS_NEARBY.replace("%amount%", nearbyPlayers.size() + ""));
         player.sendMessage(CC.chat(message));
     }
-
 
 
     private Map<Player, Integer> getNearbyPlayers(Player player, Location loc) {

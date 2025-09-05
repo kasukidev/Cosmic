@@ -29,6 +29,10 @@ public class MainConfig extends Config {
     @ConfigAnnotation(path = "tpa_expiration_s")
     public static int TPA_EXPIRATION = 120;
 
+    @ConfigAnnotation(path = "item_default_amount")
+    public static int ITEM_DEFAULT_AMOUNT = 64;
+
+
     @ConfigAnnotation(path = "aliases")
     public static List<String> ALIASES = Lists.newArrayList(
             "setwarp:warp set",

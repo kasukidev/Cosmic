@@ -14,8 +14,8 @@ public class CommandFly {
     }
 
     @Command(label = "fly", permission = "cosmic.fly", aliases = {"flight", "flytoggle"})
-    public void executeFly(Player player){
-        if(player.getAllowFlight()){
+    public void executeFly(Player player) {
+        if (player.getAllowFlight()) {
             player.setAllowFlight(false);
             player.sendMessage(CC.chat(LangConfig.FLIGHT_DISABLED
                     .replace("%prefix%", LangConfig.SERVER_PREFIX))

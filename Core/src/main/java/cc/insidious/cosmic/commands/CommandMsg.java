@@ -24,9 +24,9 @@ public class CommandMsg {
     }
 
     @Command(label = "msg", permission = "cosmic.msg", aliases = {"pm", "whisper", "message", "tell", "say"}, appendStrings = true)
-    public void executeMsg(Player sender, @Parameter(name = "player") String targetName, @Parameter(name = "message") String message){
+    public void executeMsg(Player sender, @Parameter(name = "player") String targetName, @Parameter(name = "message") String message) {
         Optional<Player> targetOpt = CosmicUtil.getPlayerByName(targetName);
-        if(!targetOpt.isPresent()){
+        if (!targetOpt.isPresent()) {
             CosmicUtil.sendError(sender, LangConfig.NO_PLAYER_FOUND.replace("%player_name%", targetName));
             return;
         }
@@ -34,13 +34,13 @@ public class CommandMsg {
         Player target = targetOpt.get();
         Optional<ProfileWrapper> wrapper = profileHandler.getFromCache(target.getUniqueId());
 
-        if(!wrapper.isPresent()){
+        if (!wrapper.isPresent()) {
             CosmicUtil.sendError(sender, LangConfig.NO_PROFILE_FOUND);
             return;
         }
 
         List<UUID> blockedIDs = wrapper.get().getBlockedUUIDs();
-        if(blockedIDs.contains(sender.getUniqueId())){
+        if (blockedIDs.contains(sender.getUniqueId())) {
             CosmicUtil.sendError(sender, LangConfig.PLAYER_IS_BLOCKED);
             return;
         }

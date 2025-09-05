@@ -27,22 +27,35 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "god_toggle")
     public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
 
+    @ConfigAnnotation(path = "teleport.tp_success")
+    public static String TP_PLAYER_SUCCESS = "%prefix% &aTeleporting to %player_name%...";
+
+    @ConfigAnnotation(path = "teleport.tp_here_success")
+    public static String TP_HERE_SUCCESS = "%prefix% &aTeleporting %player_name% to you...";
+
+    @ConfigAnnotation(path = "teleport.tp_pos_success")
+    public static String TP_POS_SUCCESS = "%prefix% &aTeleporting to %location%...";
+
+    @ConfigAnnotation(path = "item.no_item_found")
+    public static String NO_ITEM_FOUND = "%prefix% &cNo item found named %item_name%";
+
+    @ConfigAnnotation(path = "item.invalid_amount_specified")
+    public static String INVALID_AMOUNT_SPECIFIED = "%prefix% &cThe amount must be a real number!";
+
     @ConfigAnnotation(path = "msg.message_received")
     public static String MESSAGE_RECEIVED = "&e[&bFactions&e] &7[&e%player_name% &7-> &bme&7] &f%message%";
 
     @ConfigAnnotation(path = "msg.message_sent")
     public static String MESSAGE_SENT = "&e[&bFactions&e] &7[&bme &7-> &e%player_name%&7] &f%message%";
 
-    @ConfigAnnotation(path = "msg.player_not_blocked")
+    @ConfigAnnotation(path = "block.player_not_blocked")
     public static String PLAYER_NOT_BLOCKED = "%prefix% &cThis player is not blocked!";
 
-    @ConfigAnnotation(path = "msg.block_added")
+    @ConfigAnnotation(path = "block.block_added")
     public static String PLAYER_BLOCKED_SUCCESS = "%prefix% &aYou have successfully blocked %player_name%.";
 
-    @ConfigAnnotation(path = "msg.block_removed")
+    @ConfigAnnotation(path = "block.block_removed")
     public static String PLAYER_BLOCKED_REMOVED = "%prefix% &aYou have successfully unblocked %player_name%.";
-
-
     @ConfigAnnotation(path = "block.player_is_blocked")
     public static String PLAYER_IS_BLOCKED = "%prefix% &cYou may not message this player, as they have you blocked!";
 

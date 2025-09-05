@@ -13,7 +13,7 @@ public class CommandTrash {
     }
 
     @Command(label = "trash", permission = "cosmic.trash", aliases = {"recycler", "bin"})
-    public void executeTrash(Player player){
+    public void executeTrash(Player player) {
         player.openInventory(Bukkit.createInventory(null, 27, "Ravage Bin"));
     }
 }

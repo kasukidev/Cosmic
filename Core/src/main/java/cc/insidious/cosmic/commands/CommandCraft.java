@@ -13,7 +13,7 @@ public class CommandCraft {
     }
 
     @Command(label = "craft", permission = "cosmic.craft")
-    public void executeCraft(Player player){
+    public void executeCraft(Player player) {
         player.openWorkbench(null, true);
     }
 }

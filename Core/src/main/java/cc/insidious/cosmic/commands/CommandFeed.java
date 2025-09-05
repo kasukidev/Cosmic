@@ -18,8 +18,8 @@ public class CommandFeed {
     }
 
     @Command(label = "feed", permission = "cosmic.feed")
-    public void executeFeed(Player player){
-        if(this.cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.feed.bypass_cooldown")){
+    public void executeFeed(Player player) {
+        if (this.cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.feed.bypass_cooldown")) {
             long timeLeft = (int) Math.ceil(cooldown.getRemaining(player.getUniqueId()) / 1000.0);
             player.sendMessage(CC.chat(LangConfig.COOLDOWN_ACTIVE
                     .replace("%time%", String.valueOf(timeLeft))
