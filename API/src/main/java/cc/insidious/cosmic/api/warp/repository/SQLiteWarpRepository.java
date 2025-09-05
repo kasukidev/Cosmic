@@ -7,7 +7,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class SQLiteWarpRepository extends AbstractSQLiteRepository<String> {
     public SQLiteWarpRepository(JavaPlugin instance) {
-        super(instance, CosmicConstant.SQLITE_DATABASE_NAME, CosmicConstant.WARP_TABLE_NAME);
+        super(instance, CosmicConstant.SQLITE_SERVER_DATABASE, CosmicConstant.WARP_TABLE_NAME);
     }
 
     @Override

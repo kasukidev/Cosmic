@@ -2,10 +2,12 @@ syntax = "proto3";
 
 package cc.insidious.cosmic.api.profile;
 import "home.proto";
+import "location.proto";
 
 message Profile {
   string uniqueID = 1;
   repeated cc.insidious.cosmic.api.profile.Home home = 2;
   repeated string block = 3;
   bool invulnerable = 4;
+  optional cc.insidious.cosmic.utilities.location.Location lastLocation = 5;
 }

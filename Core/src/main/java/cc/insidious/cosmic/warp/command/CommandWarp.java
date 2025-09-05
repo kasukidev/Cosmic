@@ -1,6 +1,7 @@
 package cc.insidious.cosmic.warp.command;
 
 import cc.insidious.cosmic.CosmicPlugin;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
@@ -22,10 +23,12 @@ import java.util.stream.Collectors;
 public class CommandWarp {
     private final CosmicPlugin instance;
     private final IWarpHandler warpHandler;
+    private final ITeleportHandler teleportHandler;
 
     public CommandWarp(CosmicPlugin instance) {
         this.instance = instance;
         this.warpHandler = instance.getCosmicAPI().get(IWarpHandler.class);
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     @Command(label = "warp", aliases = {"warps", "ewarp", "ewarps"})
@@ -54,7 +57,7 @@ public class CommandWarp {
                 .replace("%warp%", warp.getID()))
         );
         player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
-        instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(warp.getLocation()));
+        this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(warp.getLocation()), false);
     }
 
 

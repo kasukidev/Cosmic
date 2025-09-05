@@ -1,6 +1,7 @@
 package cc.insidious.cosmic.api.profile.wrapper;
 
 import cc.insidious.cosmic.api.profile.ProfileOuterClass;
+import cc.insidious.cosmic.utilities.location.LocationOuterClass;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -82,6 +83,11 @@ public class ProfileWrapper {
         return this.profile.getInvulnerable();
     }
 
+    public LocationOuterClass.Location getLastLocation() {
+        return this.profile.getLastLocation();
+    }
+
+
     /**
      * Returns whether this profile has been changed.
      *
@@ -160,6 +166,12 @@ public class ProfileWrapper {
     public ProfileWrapper setInvulnerable(boolean invulnerable) {
         ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
         builder.setInvulnerable(invulnerable);
+        return new ProfileWrapper(builder.build());
+    }
+
+    public ProfileWrapper setLastLocation(LocationOuterClass.Location location) {
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+        builder.setLastLocation(location);
         return new ProfileWrapper(builder.build());
     }
 

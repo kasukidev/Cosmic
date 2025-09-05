@@ -7,7 +7,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class SQLiteSpawnRepository extends AbstractSQLiteRepository<String> {
     public SQLiteSpawnRepository(JavaPlugin instance) {
-        super(instance, CosmicConstant.SQLITE_DATABASE_NAME, CosmicConstant.SPAWN_TABLE_NAME);
+        super(instance, CosmicConstant.SQLITE_SERVER_DATABASE, CosmicConstant.SPAWN_TABLE_NAME);
     }
 
     @Override

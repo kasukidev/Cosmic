@@ -4,6 +4,7 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.menu.ConfirmMenu;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -19,11 +20,12 @@ import org.bukkit.event.inventory.ClickType;
 public class HomeMenu {
     private final CosmicPlugin instance;
     private final IProfileHandler profileHandler;
-
+    private final ITeleportHandler teleportHandler;
 
     public HomeMenu(CosmicPlugin instance) {
         this.instance = instance;
         this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     public void openMenu(Player player, ProfileWrapper profileWrapper){
@@ -58,7 +60,7 @@ public class HomeMenu {
                     }
 
                     player.closeInventory();
-                    instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(home.getLocation()));
+                    this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(home.getLocation()), false);
         });
     }
 

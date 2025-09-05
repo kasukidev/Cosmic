@@ -22,7 +22,7 @@ public class CommandItem {
     }
 
     @Command(label = "item", aliases = {"i"}, permission = "cosmic.item")
-    public void executeItem(Player sender, @Parameter(name = "item") String itemName, @cc.insidious.fethmusmioma.annotation.Optional(value = "1") String amount) {
+    public void executeItem(Player sender, @Parameter(name = "item") String itemName, @cc.insidious.fethmusmioma.annotation.Optional(value = "64") String amount) {
         Optional<XMaterial> item = XMaterial.matchXMaterial(itemName);
 
         if (!item.isPresent()) {
@@ -32,20 +32,23 @@ public class CommandItem {
 
         int amt = getAmount(sender, amount);
 
+        if(amt < 0) return;
+
         ItemStack stack = item.get().parseItem();
         giveItems(sender, stack, amt);
         sender.getInventory().addItem(stack);
     }
 
-    private int getAmount(Player sender, String amount) {
-        int defaultAmount = MainConfig.ITEM_DEFAULT_AMOUNT;
+    private int getAmount(Player sender, String number) {
+        int amount = 64;
         try {
-            defaultAmount = Integer.parseInt(amount);
+            amount = Integer.parseInt(number);
+            amount-=1;
         } catch (NumberFormatException ignored) {
             CosmicUtil.sendError(sender, LangConfig.INVALID_AMOUNT_SPECIFIED);
-            return defaultAmount;
+            return -1;
         }
-        return defaultAmount;
+        return amount;
     }
 
     private void giveItems(Player player, ItemStack item, int amount) {

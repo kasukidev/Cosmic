@@ -4,7 +4,7 @@ import cc.insidious.cosmic.api.CosmicAPI;
 import cc.insidious.cosmic.api.profile.tpa.TeleportRequest;
 import cc.insidious.cosmic.api.registration.IRegistrationHandler;
 import cc.insidious.cosmic.config.MainConfig;
-import cc.insidious.cosmic.manager.WarmupManager;
+import cc.insidious.cosmic.teleport.TeleportWarmupHandler;
 import cc.insidious.cosmic.registration.data.ConfigRegistrationHandler;
 import cc.insidious.cosmic.registration.data.ModuleRegistrationHandler;
 import cc.insidious.cosmic.registration.gameplay.CommandRegistrationHandler;
@@ -12,6 +12,7 @@ import cc.insidious.cosmic.registration.gameplay.ListenerRegistrationHandler;
 import cc.insidious.cosmic.save.SaveRunnable;
 import com.samjakob.spigui.SpiGUI;
 import lombok.Getter;
+import lombok.Setter;
 import net.jodah.expiringmap.ExpiringMap;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -25,7 +26,9 @@ public class CosmicPlugin extends JavaPlugin {
 
     private CosmicAPI cosmicAPI;
     private SpiGUI spiGUI;
-    private WarmupManager warmupManager;
+
+    @Setter
+    private TeleportWarmupHandler warmupManager;
 
     // Key = receiver, Value = TeleportRequest
     public Map<UUID, TeleportRequest> teleportRequests = ExpiringMap.builder()
@@ -39,7 +42,6 @@ public class CosmicPlugin extends JavaPlugin {
         new ConfigRegistrationHandler(this).registerObjects();
         this.cosmicAPI = new CosmicAPI();
         this.spiGUI = new SpiGUI(this);
-        this.warmupManager = new WarmupManager(this);
 
         Stream.of(
                 new ModuleRegistrationHandler(this, this.cosmicAPI),

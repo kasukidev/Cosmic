@@ -200,6 +200,11 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "tpa.no_requests_to_self")
     public static String  NO_TP_REQUESTS_TO_SELF = "%prefix% &cYou may not send yourself teleport requests.";
 
+    @ConfigAnnotation(path = "back.no_previous_location")
+    public static String NO_PREVIOUS_LOCATION = "%prefix% &cNo previous death location has been found.";
+
+
+
 
     public LangConfig(JavaPlugin plugin) {
         super(plugin, "lang");

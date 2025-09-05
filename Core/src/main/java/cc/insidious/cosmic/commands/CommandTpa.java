@@ -2,6 +2,7 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.tpa.TeleportRequest;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
@@ -19,9 +20,11 @@ import java.util.UUID;
 public class CommandTpa {
 
     private final CosmicPlugin instance;
+    private final ITeleportHandler teleportHandler;
 
     public CommandTpa(CosmicPlugin instance) {
         this.instance = instance;
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     @Command(label = "tpa", permission = "cosmic.tpa", aliases = {"tpask"})
@@ -38,8 +41,7 @@ public class CommandTpa {
 
         Map<UUID, TeleportRequest> requests = instance.getTeleportRequests();
         if (requests.containsKey(target.getUniqueId())) {
-            CosmicUtil.sendError(sender,
-                    LangConfig.TPA_REQUEST_ALREADY_PENDING.replace("%player_name%", target.getName()));
+            CosmicUtil.sendError(sender, LangConfig.TPA_REQUEST_ALREADY_PENDING.replace("%player_name%", target.getName()));
             return;
         }
 
@@ -61,8 +63,7 @@ public class CommandTpa {
 
         Map<UUID, TeleportRequest> requests = instance.getTeleportRequests();
         if (requests.containsKey(target.getUniqueId())) {
-            CosmicUtil.sendError(sender,
-                    LangConfig.TPA_REQUEST_ALREADY_PENDING.replace("%player_name%", target.getName()));
+            CosmicUtil.sendError(sender, LangConfig.TPA_REQUEST_ALREADY_PENDING.replace("%player_name%", target.getName()));
             return;
         }
 
@@ -86,6 +87,7 @@ public class CommandTpa {
             requests.remove(sender.getUniqueId());
             return;
         }
+
 
         acceptTeleport(sender, requester, request);
     }
@@ -114,15 +116,14 @@ public class CommandTpa {
 
     private void acceptTeleport(Player receiver, Player requester, TeleportRequest request) {
         CosmicUtil.sendSuccess(receiver, LangConfig.SENDER_TP_REQUEST_ACCEPTED);
-        CosmicUtil.sendSuccess(requester,
-                LangConfig.RECEIVER_TP_REQUEST_ACCEPTED.replace("%player_name%", receiver.getName()));
+        CosmicUtil.sendSuccess(requester, LangConfig.RECEIVER_TP_REQUEST_ACCEPTED.replace("%player_name%", receiver.getName()));
 
         if (request.isHere()) {
-            instance.getWarmupManager().beginTeleportWarmup(receiver, requester.getLocation());
+            this.teleportHandler.beginTeleportWarmup(receiver, requester.getLocation(), false);
             return;
         }
 
-        instance.getWarmupManager().beginTeleportWarmup(requester, receiver.getLocation());
+        this.teleportHandler.beginTeleportWarmup(requester, receiver.getLocation(), false);
         instance.getTeleportRequests().remove(receiver.getUniqueId());
     }
 }

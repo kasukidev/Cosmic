@@ -3,6 +3,7 @@ package cc.insidious.cosmic.spawn.commands;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.spawn.ISpawnHandler;
 import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
@@ -17,10 +18,12 @@ import org.bukkit.entity.Player;
 public class CommandSpawn {
     private final CosmicPlugin instance;
     private final ISpawnHandler spawnHandler;
+    private final ITeleportHandler teleportHandler;
 
     public CommandSpawn(CosmicPlugin instance) {
         this.instance = instance;
         this.spawnHandler = instance.getCosmicAPI().get(ISpawnHandler.class);
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     @Command(label = "spawn")
@@ -37,7 +40,7 @@ public class CommandSpawn {
             return;
         }
 
-        instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(spawn.getLocation()));
+        this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(spawn.getLocation()), false);
     }
 
     @SubCommand(label = "set", parent = "spawn", permission = "cosmic.spawn.set")

@@ -30,15 +30,15 @@ public class MainConfig extends Config {
     public static int TPA_EXPIRATION = 120;
 
     @ConfigAnnotation(path = "item_default_amount")
-    public static int ITEM_DEFAULT_AMOUNT = 64;
+    public static int ITEM_DEFAULT_AMOUNT = 63;
 
 
     @ConfigAnnotation(path = "aliases")
     public static List<String> ALIASES = Lists.newArrayList(
             "setwarp:warp set",
             "delwarp:warp delete",
-            "delhome:profile delete",
-            "sethome:profile set",
+            "delhome:home delete",
+            "sethome:home set",
             "setspawn:spawn set",
             "fixall:fix all",
             "gms:gamemode 0",

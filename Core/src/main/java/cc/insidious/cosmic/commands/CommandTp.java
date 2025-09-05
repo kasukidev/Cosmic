@@ -1,6 +1,7 @@
 package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
@@ -15,9 +16,11 @@ import java.util.Optional;
 
 public class CommandTp {
     private final CosmicPlugin instance;
+    private final ITeleportHandler teleportHandler;
 
     public CommandTp(CosmicPlugin instance) {
         this.instance = instance;
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     @Command(label = "tp", aliases = {"teleport", "tpo"}, permission = "cosmic.tp")
@@ -31,7 +34,7 @@ public class CommandTp {
 
         Player target = targetOpt.get();
         CosmicUtil.sendSuccess(sender, LangConfig.TP_PLAYER_SUCCESS.replace("%player_name%", target.getName()));
-        sender.teleport(target.getLocation(), PlayerTeleportEvent.TeleportCause.COMMAND);
+        this.teleportHandler.beginTeleportWarmup(sender, target.getLocation(), true);
     }
 
     @Command(label = "tphere", aliases = {"teleporthere", "tpohere"}, permission = "cosmic.tphere")
@@ -45,7 +48,7 @@ public class CommandTp {
 
         Player target = targetOpt.get();
         CosmicUtil.sendSuccess(sender, LangConfig.TP_HERE_SUCCESS.replace("%player_name%", target.getName()));
-        target.teleport(sender.getLocation(), PlayerTeleportEvent.TeleportCause.COMMAND);
+        this.teleportHandler.beginTeleportWarmup(target, sender.getLocation(), true);
     }
 
     @Command(label = "tppos", permission = "cosmic.tppos")
@@ -53,6 +56,6 @@ public class CommandTp {
         World currentWorld = sender.getWorld();
         Location teleportLoc = new Location(currentWorld, x, y, z);
         CosmicUtil.sendSuccess(sender, LangConfig.TP_POS_SUCCESS.replace("%location%", LocationUtil.toString(teleportLoc)));
-        sender.teleport(teleportLoc);
+        this.teleportHandler.beginTeleportWarmup(sender, teleportLoc, true);
     }
 }

@@ -9,7 +9,7 @@ import java.util.UUID;
 public class SQLiteProfileRepository extends AbstractSQLiteRepository<UUID> {
 
     public SQLiteProfileRepository(JavaPlugin instance) {
-        super(instance, CosmicConstant.SQLITE_DATABASE_NAME, CosmicConstant.PROFILE_TABLE_NAME);
+        super(instance, CosmicConstant.SQLITE_PROFILE_DATABASE, CosmicConstant.PROFILE_TABLE_NAME);
     }
 
     @Override

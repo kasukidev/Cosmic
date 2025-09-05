@@ -4,6 +4,7 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.profile.wrapper.HomeWrapper;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
+import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.profile.menu.HomeMenu;
@@ -21,10 +22,12 @@ public class CommandHome {
 
     private final CosmicPlugin instance;
     private final IProfileHandler profileHandler;
+    private final ITeleportHandler teleportHandler;
 
     public CommandHome(CosmicPlugin instance) {
         this.instance = instance;
         this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
+        this.teleportHandler = instance.getCosmicAPI().get(ITeleportHandler.class);
     }
 
     @Command(label = "home", aliases = {"homes"})
@@ -32,7 +35,7 @@ public class CommandHome {
         getProfile(player).ifPresent(profile -> {
             Optional<HomeWrapper> homeOpt = profile.getHomeByName(name);
             if (homeOpt.isPresent()) {
-                instance.getWarmupManager().beginTeleportWarmup(player, LocationUtil.toBukkit(homeOpt.get().getLocation()));
+                this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(homeOpt.get().getLocation()), false);
                 return;
             }
 
@@ -45,7 +48,7 @@ public class CommandHome {
     public void executeSetHome(Player player, @Parameter(name = "name") String name) {
 
         getProfile(player).ifPresent(profile -> {
-            boolean canProcess = profile.getHomeWrappers().size() >= MainConfig.MAX_HOMES;
+            boolean canProcess = profile.getHomeWrappers().size() <= MainConfig.MAX_HOMES;
 
             if(!canProcess){
                 CosmicUtil.sendError(player, LangConfig.MAX_HOMES);
