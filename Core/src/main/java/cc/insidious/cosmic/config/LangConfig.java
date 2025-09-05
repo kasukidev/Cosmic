@@ -10,15 +10,14 @@ import java.util.List;
 public class LangConfig extends Config {
     @ConfigAnnotation(path = "server.prefix")
     public static String SERVER_PREFIX = "&8[&b&lRavage&d&lPvP&8]";
-    @ConfigAnnotation(path = "server.no_profile_found")
-    public static String NO_PROFILE_FOUND = "%prefix% &cYou do not have a profile! Contact staff if this issue persist!";
 
+    @ConfigAnnotation(path = "server.no_profile_found")
+    public static String NO_PROFILE_FOUND = "&C&l(!) &cNo profile was found! If this issue persists, please contact staff.";
     @ConfigAnnotation(path = "cooldown_active")
     public static String COOLDOWN_ACTIVE = "%prefix% &cYou are on cooldown! Try again in %time%s";
 
     @ConfigAnnotation(path = "no_player_found")
     public static String NO_PLAYER_FOUND = "%prefix% &cNo player has been found named %player_name%";
-
     @ConfigAnnotation(path = "heal_success")
     public static String HEAL_SUCCESS = "&e&l/heal: &eYour health has been fully restored.";
 
@@ -27,6 +26,28 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "god_toggle")
     public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
+
+    @ConfigAnnotation(path = "msg.message_received")
+    public static String MESSAGE_RECEIVED = "&e[&bFactions&e] &7[&e%player_name% &7-> &bme&7] &f%message%";
+
+    @ConfigAnnotation(path = "msg.message_sent")
+    public static String MESSAGE_SENT = "&e[&bFactions&e] &7[&bme &7-> &e%player_name%&7] &f%message%";
+
+    @ConfigAnnotation(path = "msg.player_not_blocked")
+    public static String PLAYER_NOT_BLOCKED = "%prefix% &cThis player is not blocked!";
+
+    @ConfigAnnotation(path = "msg.block_added")
+    public static String PLAYER_BLOCKED_SUCCESS = "%prefix% &aYou have successfully blocked %player_name%.";
+
+    @ConfigAnnotation(path = "msg.block_removed")
+    public static String PLAYER_BLOCKED_REMOVED = "%prefix% &aYou have successfully unblocked %player_name%.";
+
+
+    @ConfigAnnotation(path = "block.player_is_blocked")
+    public static String PLAYER_IS_BLOCKED = "%prefix% &cYou may not message this player, as they have you blocked!";
+
+    @ConfigAnnotation(path = "block.player_already_blocked")
+    public static String PLAYER_ALREADY_BLOCKED = "%prefix% &cYou already have this player blocked! Type /unblock to unblock them.";
 
     @ConfigAnnotation(path = "flight.disabled")
     public static String FLIGHT_DISABLED = "%prefix% &fYour flight has been &cdisabled&f!";
@@ -136,11 +157,23 @@ public class LangConfig extends Config {
             "&bThis request will timeout after &n%expire_time%&b seconds."
     );
 
+    @ConfigAnnotation(path = "tpa.tpahere_request")
+    public static List<String> TPAHERE_RECEIVED = Lists.newArrayList(
+            "&3&l[/TPAHERE] %sender_name% &b&lhas requested for you to teleport to them.",
+            "&bTo teleport, type &a/tpaccept %sender_name%",
+            "&bTo deny this request, type &c/tpdeny",
+            "&bThis request will timeout after &n%expire_time%&b seconds."
+    );
+
+
     @ConfigAnnotation(path = "tpa.request_already_pending")
     public static String TPA_REQUEST_ALREADY_PENDING = "&c&l(!) &cYou already have a pending teleport request to %player_name%!";
 
     @ConfigAnnotation(path = "tpa.tpa_sent")
     public static String TPA_SENT = "%prefix% &aYou have sent a teleportation request to %player_name%!";
+
+    @ConfigAnnotation(path = "tpa.tpahere_sent")
+    public static String TPAHERE_SENT = "%prefix% &aYou have sent a tpahere request to %player_name%!";
 
     @ConfigAnnotation(path = "tpa.no_pending_request")
     public static String NO_PENDING_TP_REQUEST = "%prefix% &cYou do not have a pending request.";

@@ -6,7 +6,6 @@ import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerRespawnEvent;

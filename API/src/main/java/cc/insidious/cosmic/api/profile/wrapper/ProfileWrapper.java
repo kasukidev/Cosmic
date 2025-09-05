@@ -49,6 +49,18 @@ public class ProfileWrapper {
     }
 
     /**
+     * Returns the list of blocked UUIDs associated with this profile.
+     *
+     * @return a list of {@link UUID} objects representing blocked players
+     */
+    public List<UUID> getBlockedUUIDs() {
+        return profile.getBlockList()
+                .stream()
+                .map(UUID::fromString)
+                .collect(Collectors.toList());
+    }
+
+    /**
      * Retrieves a home by its name, case-insensitive.
      *
      * @param name the name of the home
@@ -92,6 +104,18 @@ public class ProfileWrapper {
     }
 
     /**
+     * Adds a blocked UUID to this profile.
+     *
+     * @param uuid the {@link UUID} of the player to block
+     * @return a new {@link ProfileWrapper} with the UUID added to the block list
+     */
+    public ProfileWrapper addBlockUUID(UUID uuid) {
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+        builder.addBlock(String.valueOf(uuid));
+        return new ProfileWrapper(builder.build());
+    }
+
+    /**
      * Removes a home from this profile.
      *
      * <p>All other homes remain unchanged.
@@ -106,6 +130,23 @@ public class ProfileWrapper {
         profile.getHomeList().stream()
                 .filter(home -> !home.equals(wrapper.getHome()))
                 .forEach(builder::addHome);
+
+        return new ProfileWrapper(builder.build());
+    }
+
+    /**
+     * Removes a blocked UUID from this profile.
+     *
+     * @param uuid the {@link UUID} of the player to unblock
+     * @return a new {@link ProfileWrapper} with the UUID removed from the block list
+     */
+    public ProfileWrapper removeBlockedUUID(UUID uuid) {
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+
+        builder.clearBlock();
+        profile.getBlockList().stream()
+                .filter(blockedUUID -> !blockedUUID.equals(uuid.toString()))
+                .forEach(builder::addBlock);
 
         return new ProfileWrapper(builder.build());
     }

@@ -6,5 +6,6 @@ import "home.proto";
 message Profile {
   string uniqueID = 1;
   repeated cc.insidious.cosmic.api.profile.Home home = 2;
-  bool invulnerable = 3;
+  repeated string block = 3;
+  bool invulnerable = 4;
 }

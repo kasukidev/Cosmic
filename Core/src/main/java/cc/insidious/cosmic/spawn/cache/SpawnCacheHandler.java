@@ -1,7 +1,6 @@
 package cc.insidious.cosmic.spawn.cache;
 
 import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
-import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 
 import java.util.Collection;
 import java.util.Map;

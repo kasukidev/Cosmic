@@ -1,6 +1,7 @@
 package cc.insidious.cosmic;
 
 import cc.insidious.cosmic.api.CosmicAPI;
+import cc.insidious.cosmic.api.profile.tpa.TeleportRequest;
 import cc.insidious.cosmic.api.registration.IRegistrationHandler;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.manager.WarmupManager;
@@ -14,9 +15,7 @@ import lombok.Getter;
 import net.jodah.expiringmap.ExpiringMap;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
@@ -28,10 +27,12 @@ public class CosmicPlugin extends JavaPlugin {
     private SpiGUI spiGUI;
     private WarmupManager warmupManager;
 
-    // Key = sender, Value = receiver
-    public Map<UUID, UUID> teleportRequests = ExpiringMap.builder()
+    // Key = receiver, Value = TeleportRequest
+    public Map<UUID, TeleportRequest> teleportRequests = ExpiringMap.builder()
             .expiration(MainConfig.TPA_EXPIRATION, TimeUnit.SECONDS)
             .build();
+
+
 
     @Override
     public void onEnable() {

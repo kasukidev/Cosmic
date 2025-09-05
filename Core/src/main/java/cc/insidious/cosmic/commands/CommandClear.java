@@ -22,10 +22,7 @@ public class CommandClear {
         Optional<Player> playerOpt = CosmicUtil.getPlayerByName(target);
 
         if (!playerOpt.isPresent()) {
-            CosmicUtil.sendError(
-                    sender,
-                    LangConfig.NO_PLAYER_FOUND.replace("%player_name%", target)
-            );
+            CosmicUtil.sendError(sender, LangConfig.NO_PLAYER_FOUND.replace("%player_name%", target));
             return;
         }
 
@@ -51,10 +48,7 @@ public class CommandClear {
                     CosmicUtil.sendSuccess(sender, successMessage.replace("%player_name%", player.getName()));
 
                     if (!isSelf) {
-                        CosmicUtil.sendSuccess(
-                                player,
-                                LangConfig.YOUR_INVENTORY_CLEARED.replace("%staff_name%", sender.getName())
-                        );
+                        CosmicUtil.sendSuccess(player, LangConfig.YOUR_INVENTORY_CLEARED.replace("%staff_name%", sender.getName()));
                     }
                 },
                 onCancel -> CosmicUtil.sendError(sender, LangConfig.CANCELLING_CLEAR)

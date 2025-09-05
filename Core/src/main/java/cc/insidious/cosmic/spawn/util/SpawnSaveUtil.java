@@ -2,8 +2,6 @@ package cc.insidious.cosmic.spawn.util;
 
 import cc.insidious.cosmic.api.spawn.ISpawnHandler;
 import cc.insidious.cosmic.api.spawn.wrapper.SpawnWrapper;
-import cc.insidious.cosmic.api.warp.IWarpHandler;
-import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import lombok.experimental.UtilityClass;
 
 import java.util.ArrayList;

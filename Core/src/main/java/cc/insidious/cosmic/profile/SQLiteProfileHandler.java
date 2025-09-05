@@ -2,9 +2,9 @@ package cc.insidious.cosmic.profile;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
+import cc.insidious.cosmic.api.profile.ProfileOuterClass;
 import cc.insidious.cosmic.api.profile.repository.SQLiteProfileRepository;
 import cc.insidious.cosmic.api.profile.wrapper.ProfileWrapper;
-import cc.insidious.cosmic.api.profile.ProfileOuterClass;
 import cc.insidious.cosmic.profile.cache.ProfileCacheHandler;
 import cc.insidious.cosmic.profile.util.ProfileSaveUtil;
 import com.google.protobuf.InvalidProtocolBufferException;
