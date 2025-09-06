@@ -1,4 +1,4 @@
-package cc.insidious.cosmic.commands;
+package cc.insidious.cosmic.profile.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.api.profile.IProfileHandler;
@@ -8,7 +8,6 @@ import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 

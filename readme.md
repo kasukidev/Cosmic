@@ -89,6 +89,7 @@ Designed for **performance, clarity, and customization**.
 
 | Permission                       | Description                              |
 |----------------------------------|------------------------------------------|
+| `cosmic.bypass_teleport_warmup`  | Bypass the teleport warmup feature.      |
 | `cosmic.fly`                     | Access to `/fly`.                        |
 | `cosmic.feed`                    | Access to `/feed`.                       |
 | `cosmic.feed.bypass_cooldown`    | Bypass `/feed` cooldown.                 |

@@ -3,7 +3,6 @@ package cc.insidious.cosmic.commands;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
-import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.SubCommand;
 import org.bukkit.GameMode;

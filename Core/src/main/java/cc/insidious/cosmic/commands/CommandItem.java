@@ -2,10 +2,8 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
-import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
-
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.entity.Player;

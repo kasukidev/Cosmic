@@ -4,7 +4,6 @@ import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
-import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.cooldown.Cooldown;
 import cc.insidious.fethmusmioma.annotation.Command;
 import org.bukkit.entity.Player;

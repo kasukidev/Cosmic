@@ -12,10 +12,6 @@ import com.cryptomorin.xseries.XSound;
 import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.scheduler.BukkitTask;
@@ -42,7 +38,7 @@ public class TeleportWarmupHandler implements ITeleportHandler {
 
     @Override
     public void beginTeleportWarmup(Player player, Location targetLoc, boolean force) {
-        if(force){
+        if(force || player.hasPermission("cosmic.bypass_teleport_warmup")){
             onFinish(player, targetLoc);
             return;
         }

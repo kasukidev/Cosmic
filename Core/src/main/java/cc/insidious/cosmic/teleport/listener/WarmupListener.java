@@ -1,9 +1,7 @@
 package cc.insidious.cosmic.teleport.listener;
 
 import cc.insidious.cosmic.CosmicPlugin;
-import cc.insidious.cosmic.api.profile.IProfileHandler;
 import cc.insidious.cosmic.api.teleport.ITeleportHandler;
-import cc.insidious.cosmic.teleport.TeleportWarmupHandler;
 import cc.insidious.cosmic.utilities.CC;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
