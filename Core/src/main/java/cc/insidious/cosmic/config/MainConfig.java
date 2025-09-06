@@ -23,6 +23,9 @@ public class MainConfig extends Config {
     @ConfigAnnotation(path = "fix_all_cooldown_ms")
     public static long FIX_ALL_COOLDOWN = 60000;
 
+    @ConfigAnnotation(path = "smite_cooldown_ms")
+    public static long SMITE_COOLDOWN = 15000;
+
     @ConfigAnnotation(path = "max_homes")
     public static int MAX_HOMES = 10;
 

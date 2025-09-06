@@ -13,11 +13,16 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "server.no_profile_found")
     public static String NO_PROFILE_FOUND = "&C&l(!) &cNo profile was found! If this issue persists, please contact staff.";
+
     @ConfigAnnotation(path = "cooldown_active")
     public static String COOLDOWN_ACTIVE = "%prefix% &cYou are on cooldown! Try again in %time%s";
 
+    @ConfigAnnotation(path = "nobody_to_reply_to")
+    public static String NOBODY_TO_REPLY_TO = "%prefix% &cYou have nobody to reply to!";
+
     @ConfigAnnotation(path = "no_player_found")
     public static String NO_PLAYER_FOUND = "%prefix% &cNo player has been found named %player_name%";
+
     @ConfigAnnotation(path = "heal_success")
     public static String HEAL_SUCCESS = "&e&l/heal: &eYour health has been fully restored.";
 
@@ -26,6 +31,7 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "god_toggle")
     public static String GOD_TOGGLE = "%prefix% &fYou have %toggle_state% &fgod mode.";
+
 
     @ConfigAnnotation(path = "teleport.tp_success")
     public static String TP_PLAYER_SUCCESS = "%prefix% &aTeleporting to %player_name%...";
@@ -202,6 +208,24 @@ public class LangConfig extends Config {
 
     @ConfigAnnotation(path = "back.no_previous_location")
     public static String NO_PREVIOUS_LOCATION = "%prefix% &cNo previous death location has been found.";
+
+    @ConfigAnnotation(path = "smite.smite_other_player_success")
+    public static String SMITE_SMITE_OTHER_PLAYER_SUCCESS = "%prefix% &aYou have smitten %player_name%!";
+
+    @ConfigAnnotation(path = "smite.you_were_smited")
+    public static String YOU_WERE_SMITTEN = "%prefix% &6Thou hast been smitten!";
+
+    @ConfigAnnotation(path = "suicide.cancelled")
+    public static String SUICIDE_CANCELLED = "&c&l/suicide: &cYou have cancelled your suicide";
+
+    @ConfigAnnotation(path = "suicide.committed")
+    public static String SUICIDE_COMMITTED = "&e&l/suicide: &eYou have committed suicide!";
+
+    @ConfigAnnotation(path = "socialspy.toggle")
+    public static String SOCIALSPY_TOGGLE = "%prefix% &fYou have %toggle_state% &fsocial spy.";
+
+    @ConfigAnnotation(path = "socialspy.message_format")
+    public static String SOCIALSPY_MESSAGE_FORMAT = "&4&l[SOCIALSPY] &7[&e%sender_name% &7-> &b%receiver_name%&7] &f%message%";
 
 
 

@@ -38,6 +38,20 @@ public class ProfileWrapper {
     }
 
     /**
+     * Returns the UUID of the last player this profile messaged.
+     *
+     * @return the UUID parsed from the profile, or null if invalid
+     */
+    public UUID getLastMessagedUUID() {
+        try {
+            return UUID.fromString(this.profile.getLastPlayerMessagedUUID());
+        } catch (IllegalArgumentException exception) {
+            exception.printStackTrace();
+            return null;
+        }
+    }
+
+    /**
      * Returns a list of home wrappers for this profile.
      *
      * @return a list of {@link HomeWrapper} objects
@@ -83,10 +97,18 @@ public class ProfileWrapper {
         return this.profile.getInvulnerable();
     }
 
+    public boolean getSocialSpy() {
+        return this.profile.getSocialSpy();
+    }
+
+    /**
+     * Returns the last known location of this profile.
+     *
+     * @return the last {@link LocationOuterClass.Location} recorded
+     */
     public LocationOuterClass.Location getLastLocation() {
         return this.profile.getLastLocation();
     }
-
 
     /**
      * Returns whether this profile has been changed.
@@ -169,9 +191,33 @@ public class ProfileWrapper {
         return new ProfileWrapper(builder.build());
     }
 
+    public ProfileWrapper setSocialSpy(boolean socialSpy) {
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+        builder.setSocialSpy(socialSpy);
+        return new ProfileWrapper(builder.build());
+    }
+
+    /**
+     * Sets the last known location of this profile.
+     *
+     * @param location the {@link LocationOuterClass.Location} to set
+     * @return a new {@link ProfileWrapper} with the updated location
+     */
     public ProfileWrapper setLastLocation(LocationOuterClass.Location location) {
         ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
         builder.setLastLocation(location);
+        return new ProfileWrapper(builder.build());
+    }
+
+    /**
+     * Sets the UUID of the last player this profile messaged.
+     *
+     * @param uuid the {@link UUID} of the player
+     * @return a new {@link ProfileWrapper} with the updated last messaged UUID
+     */
+    public ProfileWrapper setLastMessagedUUID(UUID uuid) {
+        ProfileOuterClass.Profile.Builder builder = this.profile.toBuilder();
+        builder.setLastPlayerMessagedUUID(uuid.toString());
         return new ProfileWrapper(builder.build());
     }
 

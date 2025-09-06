@@ -10,4 +10,6 @@ message Profile {
   repeated string block = 3;
   bool invulnerable = 4;
   optional cc.insidious.cosmic.utilities.location.Location lastLocation = 5;
+  optional string lastPlayerMessagedUUID = 6;
+  bool socialSpy = 7;
 }

@@ -32,8 +32,7 @@ public class CommandGod {
         }
 
         ProfileWrapper profile = optionalProfile.get();
-        boolean currentState = profile.getInvulnerable();
-        boolean newState = !currentState;
+        boolean newState = !profile.getInvulnerable();
 
         profile = profile.setInvulnerable(newState).setChanged(true);
         profileHandler.addToCache(profile);

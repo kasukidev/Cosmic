@@ -20,7 +20,7 @@ public class CommandGamemode {
 
     @Command(label = "gamemode", permission = "cosmic.gamemode")
     public void executeGamemode(Player player) {
-        player.sendMessage(CC.chat(LangConfig.GAMEMODE_USAGE.replace("%prefix%", LangConfig.SERVER_PREFIX)));
+        CosmicUtil.sendError(player, LangConfig.GAMEMODE_USAGE);
     }
 
     @SubCommand(label = "survival", parent = "gamemode", aliases = {"s", "0"}, permission = "cosmic.gamemode.survival")

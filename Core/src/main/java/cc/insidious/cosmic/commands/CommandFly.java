@@ -2,6 +2,7 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.fethmusmioma.annotation.Command;
 import org.bukkit.entity.Player;
@@ -17,15 +18,11 @@ public class CommandFly {
     public void executeFly(Player player) {
         if (player.getAllowFlight()) {
             player.setAllowFlight(false);
-            player.sendMessage(CC.chat(LangConfig.FLIGHT_DISABLED
-                    .replace("%prefix%", LangConfig.SERVER_PREFIX))
-            );
+            CosmicUtil.sendError(player, LangConfig.FLIGHT_DISABLED);
             return;
         }
 
         player.setAllowFlight(true);
-        player.sendMessage(CC.chat(LangConfig.FLIGHT_ENABLED
-                .replace("%prefix%", LangConfig.SERVER_PREFIX))
-        );
+        CosmicUtil.sendSuccess(player, LangConfig.FLIGHT_ENABLED);
     }
 }

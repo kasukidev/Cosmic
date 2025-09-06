@@ -3,6 +3,7 @@ package cc.insidious.cosmic.commands;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.config.MainConfig;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.cooldown.Cooldown;
 import cc.insidious.fethmusmioma.annotation.Command;
@@ -21,16 +22,14 @@ public class CommandHeal {
     public void executeHeal(Player player) {
         if (this.cooldown.isActive(player.getUniqueId()) && !player.hasPermission("cosmic.heal.bypass_cooldown")) {
             long timeLeft = (int) Math.ceil(cooldown.getRemaining(player.getUniqueId()) / 1000.0);
-            player.sendMessage(CC.chat(LangConfig.COOLDOWN_ACTIVE
-                    .replace("%time%", String.valueOf(timeLeft))
-                    .replace("%prefix%", LangConfig.SERVER_PREFIX)
-            ));
+            CosmicUtil.sendError(player, LangConfig.COOLDOWN_ACTIVE
+                    .replace("%time%", String.valueOf(timeLeft)));
             return;
         }
 
         player.setHealth(player.getMaxHealth());
         player.setFireTicks(0);
-        player.sendMessage(CC.chat(LangConfig.HEAL_SUCCESS));
+        CosmicUtil.sendSuccess(player, LangConfig.HEAL_SUCCESS);
         cooldown.placeOnCooldown(player.getUniqueId(), MainConfig.HEAL_COOLDOWN);
     }
 }

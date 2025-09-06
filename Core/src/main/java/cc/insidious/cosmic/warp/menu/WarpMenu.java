@@ -5,6 +5,7 @@ import cc.insidious.cosmic.api.teleport.ITeleportHandler;
 import cc.insidious.cosmic.api.warp.IWarpHandler;
 import cc.insidious.cosmic.api.warp.wrapper.WarpWrapper;
 import cc.insidious.cosmic.config.LangConfig;
+import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.cosmic.utilities.location.LocationUtil;
 import com.cryptomorin.xseries.XMaterial;
@@ -80,21 +81,17 @@ public class WarpMenu {
             Player player = (Player) event.getWhoClicked();
 
             if (wrapper.hasPermission() && !player.hasPermission(wrapper.getPermission())) {
-                player.sendMessage(CC.chat(LangConfig.NO_WARP_PERMISSION
+                CosmicUtil.sendError(player, LangConfig.NO_WARP_PERMISSION
                         .replace("%prefix%", LangConfig.SERVER_PREFIX)
-                        .replace("%warp%", wrapper.getID())
-                ));
-                player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
+                        .replace("%warp%", wrapper.getID()));
                 player.closeInventory();
                 return;
             }
 
             if(!wrapper.getActive()){
-                player.sendMessage(CC.chat(LangConfig.WARP_DISABLED
+                CosmicUtil.sendError(player, LangConfig.WARP_DISABLED
                         .replace("%prefix%", LangConfig.SERVER_PREFIX)
-                        .replace("%warp%", wrapper.getID()))
-                );
-                player.playSound(player.getLocation(), XSound.BLOCK_LAVA_POP.get(), 1, 1);
+                        .replace("%warp%", wrapper.getID()));
                 return;
             }
 

@@ -8,6 +8,7 @@ import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.cosmic.utilities.CC;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -32,24 +33,58 @@ public class CommandMsg {
         }
 
         Player target = targetOpt.get();
-        Optional<ProfileWrapper> wrapper = profileHandler.getFromCache(target.getUniqueId());
+        Optional<ProfileWrapper> targetWrapperOpt = profileHandler.getFromCache(target.getUniqueId());
+        Optional<ProfileWrapper> senderWrapperOpt = profileHandler.getFromCache(sender.getUniqueId());
 
-        if (!wrapper.isPresent()) {
+        if (!targetWrapperOpt.isPresent() || !senderWrapperOpt.isPresent()) {
             CosmicUtil.sendError(sender, LangConfig.NO_PROFILE_FOUND);
             return;
         }
 
-        List<UUID> blockedIDs = wrapper.get().getBlockedUUIDs();
+        ProfileWrapper targetWrapper = targetWrapperOpt.get();
+        ProfileWrapper senderWrapper = senderWrapperOpt.get();
+
+        List<UUID> blockedIDs = targetWrapper.getBlockedUUIDs();
         if (blockedIDs.contains(sender.getUniqueId())) {
             CosmicUtil.sendError(sender, LangConfig.PLAYER_IS_BLOCKED);
             return;
         }
 
+        String socialSpyMessage = CC.chat(LangConfig.SOCIALSPY_MESSAGE_FORMAT
+                .replace("%sender_name%", sender.getName())
+                .replace("%receiver_name%", target.getName())
+                .replace("%message%", message));
+
         sender.sendMessage(CC.chat(LangConfig.MESSAGE_SENT
                 .replace("%player_name%", target.getName())
                 .replace("%message%", message)));
+
         target.sendMessage(CC.chat(LangConfig.MESSAGE_RECEIVED
                 .replace("%player_name%", sender.getName())
                 .replace("%message%", message)));
+
+        sendSocialSpyMessage(socialSpyMessage);
+        updateLastMessaged(senderWrapper, target.getUniqueId());
+        updateLastMessaged(targetWrapper, sender.getUniqueId());
+    }
+
+    private void updateLastMessaged(ProfileWrapper wrapper, UUID lastMessaged) {
+        wrapper = wrapper.setLastMessagedUUID(lastMessaged).setChanged(true);
+        profileHandler.addToCache(wrapper);
+    }
+
+    private void sendSocialSpyMessage(String message){
+        profileHandler.getAllFromCache().forEach(wrapper -> {
+            Player player = Bukkit.getPlayer(wrapper.getUniqueId());
+            if(player == null){
+                return;
+            }
+
+            if(!wrapper.getSocialSpy()){
+                return;
+            }
+
+            player.sendMessage(CC.chat(message));
+        });
     }
 }

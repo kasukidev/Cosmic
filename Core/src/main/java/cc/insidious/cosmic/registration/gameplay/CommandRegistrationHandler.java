@@ -40,7 +40,11 @@ public class CommandRegistrationHandler implements IRegistrationHandler {
                         new CommandTp(this.instance),
                         new CommandItem(this.instance),
                         new CommandBroadcast(this.instance),
-                        new CommandBack(this.instance))
+                        new CommandBack(this.instance),
+                        new CommandSmite(this.instance),
+                        new CommandReply(this.instance),
+                        new CommandSuicide(this.instance),
+                        new CommandSocialSpy(this.instance))
                 .forEach(commandHandler::registerCommand);
     }
 }
