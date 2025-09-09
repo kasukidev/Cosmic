@@ -11,9 +11,6 @@ public class MainConfig extends Config {
     @ConfigAnnotation(path = "spawn_world_name")
     public static String SPAWN_WORLD_NAME = "world";
 
-    @ConfigAnnotation(path = "disable_fall_damage")
-    public static boolean DISABLE_FALL_DAMAGE = true;
-
     @ConfigAnnotation(path = "feed_cooldown_ms")
     public static long FEED_COOLDOWN = 60000;
 

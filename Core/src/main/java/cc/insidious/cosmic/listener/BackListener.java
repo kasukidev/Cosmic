@@ -11,11 +11,11 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.Optional;
 
-public class DeathListener implements Listener {
+public class BackListener implements Listener {
     private final CosmicPlugin instance;
     private final IProfileHandler profileHandler;
 
-    public DeathListener(CosmicPlugin instance) {
+    public BackListener(CosmicPlugin instance) {
         this.instance = instance;
         this.profileHandler = instance.getCosmicAPI().get(IProfileHandler.class);
     }
