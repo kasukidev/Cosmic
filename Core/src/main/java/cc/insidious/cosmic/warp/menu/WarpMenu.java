@@ -108,7 +108,7 @@ public class WarpMenu {
 
 
     private SGButton outpostButton = new SGButton(new ItemBuilder(XMaterial.DIAMOND_CHESTPLATE.parseItem())
-            .name("&e&l/Outpost /warp")
+            .name("&e&lOutpost /warp")
             .lore(Lists.newArrayList(
                     "",
                     "&e24/7 running, caputrable PvP zones.",
