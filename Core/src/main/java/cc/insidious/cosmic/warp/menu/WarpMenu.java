@@ -48,6 +48,9 @@ public class WarpMenu {
             warpMenu.addButton(FILLER_BUTTON);
         }
 
+        warpMenu.setButton(7, outpostButton);
+        warpMenu.setButton(8, kothButton);
+
         player.openInventory(warpMenu.getInventory());
         player.playSound(player.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 0.67F);
     }
@@ -70,7 +73,6 @@ public class WarpMenu {
                         "&7Click to teleport to this warp!"
                 )
         ).flatMap(List::stream).collect(Collectors.toList());
-
 
         ItemStack item = new ItemBuilder(iconData.getDisplayMaterial().parseItem())
                 .name(iconData.formatName(wrapper.getID()))
@@ -95,15 +97,53 @@ public class WarpMenu {
                 return;
             }
 
-
+            player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
+            this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(wrapper.getLocation()), false);
             player.sendMessage(CC.chat(LangConfig.WARP_TELEPORTING
                     .replace("%prefix%", LangConfig.SERVER_PREFIX)
                     .replace("%warp%", wrapper.getID()))
             );
-            player.playSound(player.getLocation(), XSound.UI_BUTTON_CLICK.get(), 1F, 0.75F);
-            this.teleportHandler.beginTeleportWarmup(player, LocationUtil.toBukkit(wrapper.getLocation()), false);
         });
     }
 
-    private final SGButton FILLER_BUTTON = new SGButton(new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.get()).name("&8&l???").build());
+
+    private SGButton outpostButton = new SGButton(new ItemBuilder(XMaterial.DIAMOND_CHESTPLATE.parseItem())
+            .name("&e&l/Outpost /warp")
+            .lore(Lists.newArrayList(
+                    "",
+                    "&e24/7 running, caputrable PvP zones.",
+                    "&eUse /outpost for more information.",
+                    "",
+                    "&c&lVanilla:",
+                    "&f&lUNCONTESTED &7[0.0]",
+                    "",
+                    "&8&lTrainee:",
+                    "&f&lUNCONTESTED &7[0.0]",
+                    "",
+                    "&b&lHero:",
+                    "&f&lUNCONTESTED &7[0.0]",
+                    "",
+                    "&6&lCosmonaut:",
+                    "&f&lUNCONTESTED &7[0.0]",
+                    "",
+                    "&7Click to teleport to this warp!"
+            ))
+            .build());
+
+    private SGButton kothButton = new SGButton(new ItemBuilder(XMaterial.DIAMOND.parseItem())
+            .name("&d&lKoth /warp")
+            .lore(Lists.newArrayList(
+                    "",
+                    "&dKing of the Hill PvP Event.",
+                    "&dUse /koth for more information",
+                    "",
+                    "&d&lKOTH Status: &c&lCLOSED",
+                    "&d&lFlag: &c&lCLAIMED",
+                    "",
+                    "&7Click to teleport to this warp!"
+            ))
+            .build());
+
+
+    private final SGButton FILLER_BUTTON = new SGButton(new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.parseItem()).name("&8&l???").build());
 }
