@@ -10,7 +10,7 @@ import java.util.List;
 @UtilityClass
 public class SpawnSaveUtil {
     public final int BATCH_SIZE = 100;
-    public void processWarpSaving(ISpawnHandler spawnHandler) {
+    public void processSpawnSaving(ISpawnHandler spawnHandler) {
         List<SpawnWrapper> spawnWrappers = new ArrayList<>(spawnHandler.getAllFromCache());
         spawnWrappers.removeIf(spawnWrapper -> !spawnWrapper.hasChanged());
 

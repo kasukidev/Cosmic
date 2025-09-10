@@ -26,8 +26,8 @@ public class SQLiteSpawnHandler implements ISpawnHandler {
     }
 
     @Override
-    public void addToCache(SpawnWrapper warpWrapper) {
-        this.spawnCacheHandler.addToCache(warpWrapper);
+    public void addToCache(SpawnWrapper spawnWrapper) {
+        this.spawnCacheHandler.addToCache(spawnWrapper);
     }
 
     @Override
@@ -46,8 +46,8 @@ public class SQLiteSpawnHandler implements ISpawnHandler {
     }
 
     @Override
-    public void saveToDatabase(SpawnWrapper warpWrapper) {
-        this.sqLiteSpawnRepository.saveToDatabase(warpWrapper.getWorldName(), warpWrapper.getSpawn().toByteArray());
+    public void saveToDatabase(SpawnWrapper spawnWrapper) {
+        this.sqLiteSpawnRepository.saveToDatabase(spawnWrapper.getWorldName(), spawnWrapper.getSpawn().toByteArray());
     }
 
     @Override
@@ -58,8 +58,8 @@ public class SQLiteSpawnHandler implements ISpawnHandler {
     @Override
     public void saveAllToDatabase(Collection<SpawnWrapper> spawnWrappers) {
         Map<String, byte[]> map = new HashMap<>();
-        for (SpawnWrapper warpWrapper : spawnWrappers) {
-            map.put(warpWrapper.getWorldName(), warpWrapper.getSpawn().toByteArray());
+        for (SpawnWrapper spawnWrapper : spawnWrappers) {
+            map.put(spawnWrapper.getWorldName(), spawnWrapper.getSpawn().toByteArray());
         }
 
         this.sqLiteSpawnRepository.saveBatch(map);
@@ -72,8 +72,8 @@ public class SQLiteSpawnHandler implements ISpawnHandler {
 
     private Optional<SpawnWrapper> processBytes(byte[] input) {
         try {
-            SpawnOuterClass.Spawn warp = SpawnOuterClass.Spawn.parseFrom(input);
-            return Optional.of(new SpawnWrapper(warp));
+            SpawnOuterClass.Spawn spawn = SpawnOuterClass.Spawn.parseFrom(input);
+            return Optional.of(new SpawnWrapper(spawn));
         } catch (InvalidProtocolBufferException exception) {
             exception.printStackTrace();
             return Optional.empty();
@@ -112,6 +112,6 @@ public class SQLiteSpawnHandler implements ISpawnHandler {
 
     @Override
     public void unload() {
-        SpawnSaveUtil.processWarpSaving(this);
+        SpawnSaveUtil.processSpawnSaving(this);
     }
 }

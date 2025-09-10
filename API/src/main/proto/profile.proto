@@ -1,6 +1,7 @@
 syntax = "proto3";
 
 package cc.insidious.cosmic.api.profile;
+
 import "home.proto";
 import "location.proto";
 
