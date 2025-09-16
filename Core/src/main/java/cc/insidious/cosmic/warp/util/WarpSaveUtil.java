@@ -12,7 +12,7 @@ public class WarpSaveUtil {
     public final int BATCH_SIZE = 100;
     public void processWarpSaving(IWarpHandler warpHandler) {
         List<WarpWrapper> warpWrappers = new ArrayList<>(warpHandler.getAllFromCache());
-        warpWrappers.removeIf(profileWrapper -> !profileWrapper.hasChanged());
+        warpWrappers.removeIf(warpWrapper -> !warpWrapper.hasChanged());
 
         if (warpWrappers.isEmpty()) {
             return;
@@ -34,9 +34,9 @@ public class WarpSaveUtil {
 
     private void processBatch(IWarpHandler warpHandler, List<WarpWrapper> warpWrappers) {
         warpHandler.saveAllToDatabase(warpWrappers);
-        warpWrappers.forEach(profileWrapper -> {
-            profileWrapper = profileWrapper.setChanged(false);
-            warpHandler.addToCache(profileWrapper);
+        warpWrappers.forEach(warpWrapper -> {
+            warpWrapper = warpWrapper.setChanged(false);
+            warpHandler.addToCache(warpWrapper);
         });
     }
 

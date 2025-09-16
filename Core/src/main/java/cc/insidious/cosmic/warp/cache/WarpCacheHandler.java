@@ -10,8 +10,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WarpCacheHandler {
     private final Map<String, WarpWrapper> cache = new ConcurrentHashMap<>();
 
-    public void addToCache(WarpWrapper profileWrapper) {
-        this.cache.put(profileWrapper.getID(), profileWrapper);
+    public void addToCache(WarpWrapper warpWrapper) {
+        this.cache.put(warpWrapper.getID(), warpWrapper);
     }
 
     public void removeFromCache(String id) {
