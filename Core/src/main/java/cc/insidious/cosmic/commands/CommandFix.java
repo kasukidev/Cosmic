@@ -25,7 +25,7 @@ public class CommandFix {
     @Command(label = "fix", permission = "cosmic.fix", aliases = {"repair"})
     public void executeFix(Player player) {
         ItemStack item = player.getInventory().getItemInHand();
-        if (!repairItem(item)) {
+        if (!this.repairItem(item)) {
             CosmicUtil.sendError(player, LangConfig.FIX_ERROR);
             return;
         }

@@ -33,28 +33,31 @@ public class CommandMsg {
         }
 
         Player target = targetOpt.get();
-        Optional<ProfileWrapper> targetWrapperOpt = profileHandler.getFromCache(target.getUniqueId());
-        Optional<ProfileWrapper> senderWrapperOpt = profileHandler.getFromCache(sender.getUniqueId());
 
-        if (!targetWrapperOpt.isPresent() || !senderWrapperOpt.isPresent()) {
+        Optional<ProfileWrapper> senderProfileOpt = profileHandler.getFromCache(sender.getUniqueId());
+        Optional<ProfileWrapper> targetProfileOpt = profileHandler.getFromCache(target.getUniqueId());
+
+        if (!senderProfileOpt.isPresent() || !targetProfileOpt.isPresent()) {
             CosmicUtil.sendError(sender, LangConfig.NO_PROFILE_FOUND);
             return;
         }
 
-        ProfileWrapper targetWrapper = targetWrapperOpt.get();
-        ProfileWrapper senderWrapper = senderWrapperOpt.get();
+        ProfileWrapper senderProfile = senderProfileOpt.get();
+        ProfileWrapper targetProfile = targetProfileOpt.get();
 
-        List<UUID> blockedIDs = targetWrapper.getBlockedUUIDs();
-        if (blockedIDs.contains(sender.getUniqueId())) {
+        if (targetProfile.getBlockedUUIDs().contains(sender.getUniqueId())) {
             CosmicUtil.sendError(sender, LangConfig.PLAYER_IS_BLOCKED);
             return;
         }
 
-        String socialSpyMessage = CC.chat(LangConfig.SOCIALSPY_MESSAGE_FORMAT
-                .replace("%sender_name%", sender.getName())
-                .replace("%receiver_name%", target.getName())
-                .replace("%message%", message));
+        this.sendPrivateMessage(sender, target, message);
+        this.updateLastMessaged(senderProfile, target.getUniqueId());
+        this.updateLastMessaged(targetProfile, sender.getUniqueId());
+        this.notifySocialSpy(sender, target, message);
+    }
 
+    // Message helper methods
+    private void sendPrivateMessage(Player sender, Player target, String message) {
         sender.sendMessage(CC.chat(LangConfig.MESSAGE_SENT
                 .replace("%player_name%", target.getName())
                 .replace("%message%", message)));
@@ -62,29 +65,29 @@ public class CommandMsg {
         target.sendMessage(CC.chat(LangConfig.MESSAGE_RECEIVED
                 .replace("%player_name%", sender.getName())
                 .replace("%message%", message)));
-
-        sendSocialSpyMessage(socialSpyMessage);
-        updateLastMessaged(senderWrapper, target.getUniqueId());
-        updateLastMessaged(targetWrapper, sender.getUniqueId());
     }
+
+    private void notifySocialSpy(Player sender, Player target, String message) {
+        String formatted = CC.chat(LangConfig.SOCIALSPY_MESSAGE_FORMAT
+                .replace("%sender_name%", sender.getName())
+                .replace("%receiver_name%", target.getName())
+                .replace("%message%", message));
+
+        this.sendToSocialSpies(formatted);
+    }
+
+    private void sendToSocialSpies(String message) {
+        profileHandler.getAllFromCache().forEach(wrapper -> {
+            if (!wrapper.getSocialSpy()) return;
+            Player spy = Bukkit.getPlayer(wrapper.getUniqueId());
+            if (spy != null) spy.sendMessage(CC.chat(message));
+        });
+    }
+
+    // Other helper
 
     private void updateLastMessaged(ProfileWrapper wrapper, UUID lastMessaged) {
-        wrapper = wrapper.setLastMessagedUUID(lastMessaged).setChanged(true);
+        wrapper.setLastMessagedUUID(lastMessaged).setChanged(true);
         profileHandler.addToCache(wrapper);
-    }
-
-    private void sendSocialSpyMessage(String message){
-        profileHandler.getAllFromCache().forEach(wrapper -> {
-            Player player = Bukkit.getPlayer(wrapper.getUniqueId());
-            if(player == null){
-                return;
-            }
-
-            if(!wrapper.getSocialSpy()){
-                return;
-            }
-
-            player.sendMessage(CC.chat(message));
-        });
     }
 }

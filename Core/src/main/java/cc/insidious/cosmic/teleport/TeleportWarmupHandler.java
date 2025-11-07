@@ -62,7 +62,7 @@ public class TeleportWarmupHandler implements ITeleportHandler {
     }
 
     private void startWarmup(Player player, double seconds, Consumer<Player> onComplete) {
-        cancelWarmup(player);
+        this.cancelWarmup(player);
 
         player.addPotionEffect(new PotionEffect(
                 XPotion.NAUSEA.getPotionEffectType(),
@@ -80,8 +80,10 @@ public class TeleportWarmupHandler implements ITeleportHandler {
         warmupTasks.put(player.getUniqueId(), task);
     }
 
-    /* --------------------- Helper Methods --------------------- */
+    // Helper methods
 
+
+    // lowk ripped from arkkit; not pretty but it works I guess?
     private double getTeleportWarmupDelay(Player player) {
         double xp = ExperienceUtil.getTotalExperience(player);
         double delay = 7;
@@ -95,7 +97,7 @@ public class TeleportWarmupHandler implements ITeleportHandler {
 
     private void onFinish(Player player, Location targetLoc){
         player.removePotionEffect(XPotion.NAUSEA.getPotionEffectType());
-        updateLastLocation(player);
+        this.updateLastLocation(player);
         player.teleport(targetLoc, PlayerTeleportEvent.TeleportCause.COMMAND);
         player.playSound(player.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 0.67f);
     }

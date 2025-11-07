@@ -22,16 +22,19 @@ public class CommandBroadcast {
     @Command(label = "broadcast", permission = "cosmic.broadcast", aliases = {"alert"}, appendStrings = true)
     public void executeBroadcast(Player player, @Parameter(name = "message") String message) {
         List<String> broadcastMessage = CC.chat(Lists.newArrayList(
-                ChatUtil.generate("&8&m----------------------------------------"),
+               "&8&m----------------------------------------",
                 "",
-                ChatUtil.generate("&d&l↪ &b&lIntergalactic Broadcast &d&l↩"),
-                ChatUtil.generate("&f" + message),
+                "&d&l↪ &b&lIntergalactic Broadcast &d&l↩",
+                "&f" + message,
                 "",
-                ChatUtil.generate("&8&m----------------------------------------")
-        ));
+                "&8&m----------------------------------------"
+        ), true);
 
+
+
+        // tbh probably could just use Bukkit#Broadcast but i wanna add sounds and atp its likeeeeeeee
         Bukkit.getOnlinePlayers().forEach(plr -> {
-            broadcastMessage.forEach(str -> plr.sendMessage(str));
+            broadcastMessage.forEach(plr::sendMessage);
             plr.playSound(plr.getLocation(), XSound.ENTITY_BLAZE_HURT.get(), 1, 1);
         });
     }

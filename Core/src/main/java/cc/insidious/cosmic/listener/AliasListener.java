@@ -9,6 +9,7 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import java.util.HashMap;
 import java.util.Map;
 
+// little alias thing in config bc i was lazy and didnt wanna have to recreate commands bc of sub cmds
 public class AliasListener implements Listener {
     private final CosmicPlugin instance;
     private final Map<String, String> aliasMap = new HashMap<>();
@@ -16,7 +17,6 @@ public class AliasListener implements Listener {
     public AliasListener(CosmicPlugin instance) {
         this.instance = instance;
         this.setupAliasMap();
-
     }
 
     @EventHandler

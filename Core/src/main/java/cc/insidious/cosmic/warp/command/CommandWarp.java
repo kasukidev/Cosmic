@@ -63,7 +63,7 @@ public class CommandWarp {
 
     @SubCommand(label = "delete", aliases = {"del", "remove"}, parent = "warp", permission = "cosmic.warp.delete")
     public void executeDelete(Player player, @Parameter(name = "name") String name){
-        getWarpOrError(player, name).ifPresent(warp -> {
+        this.getWarp(player, name).ifPresent(warp -> {
             warpHandler.removeFromCache(warp.getID());
             warpHandler.removeFromDatabase(warp.getID());
             CosmicUtil.sendSuccess(player, LangConfig.WARP_DELETED.replace("%warp%", warp.getID()));
@@ -92,7 +92,7 @@ public class CommandWarp {
 
     @SubCommand(label = "setperm", aliases = {"setpermission"}, parent = "warp", permission = "cosmic.warp.setperm")
     public void executeSetPerm(Player player, @Parameter(name = "name") String name, @Parameter(name = "permission") String permission) {
-        getWarpOrError(player, name).ifPresent(warp -> {
+        this.getWarp(player, name).ifPresent(warp -> {
             warp = warp.setPermission(permission.toLowerCase()).setChanged(true);
             warpHandler.addToCache(warp);
 
@@ -105,7 +105,7 @@ public class CommandWarp {
 
     @SubCommand(label = "toggle", aliases = {"disable", "enable"}, parent = "warp", permission = "cosmic.warp.toggle")
     public void executeToggleWarp(Player player, @Parameter(name = "name") String name){
-        getWarpOrError(player, name).ifPresent(warp -> {
+        this.getWarp(player, name).ifPresent(warp -> {
             boolean newState = !warp.getActive();
             String stateStr = newState ? "&aenabled" : "&cdisabled";
             warp = warp.setActive(newState).setChanged(true);
@@ -134,11 +134,12 @@ public class CommandWarp {
                 .replace("%warps%", formattedWarps));
     }
 
-    private Optional<WarpWrapper> getWarpOrError(Player player, String name) {
+    private Optional<WarpWrapper> getWarp(Player player, String name) {
         Optional<WarpWrapper> warpOpt = warpHandler.getFromCache(name.toLowerCase());
         if (!warpOpt.isPresent()) {
             CosmicUtil.sendError(player, LangConfig.WARP_NOT_FOUND.replace("%warp%", name.toLowerCase()));
         }
+        
         return warpOpt;
     }
 }

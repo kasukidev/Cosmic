@@ -8,6 +8,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @UtilityClass
 public class CosmicUtil {
@@ -22,7 +23,10 @@ public class CosmicUtil {
         player.playSound(player.getLocation(), XSound.ENTITY_EXPERIENCE_ORB_PICKUP.get(), 1, 1);
     }
 
-
+    public Optional<Player> getPlayerByUUID(UUID uuid) {
+        Player player = Bukkit.getPlayer(uuid);
+        return (player != null && player.isOnline()) ? Optional.of(player) : Optional.empty();
+    }
 
     public Optional<Player> getPlayerByName(String name){
         return Optional.ofNullable(Bukkit.getPlayer(name));

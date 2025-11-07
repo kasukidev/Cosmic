@@ -6,6 +6,7 @@ import lombok.Getter;
 
 import java.util.List;
 
+// TODO: uh redo this probably bc I lowky hate it but it works but i hate it </3
 @Getter
 public enum IconData {
     DESERT(

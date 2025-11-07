@@ -29,24 +29,22 @@ public class CommandSmite {
     @Command(label = "smite", aliases = {"lightning"}, permission = "cosmic.smite")
     public void executeSmite(Player sender, @Optional("self") String targetName) {
         UUID senderId = sender.getUniqueId();
+        if (!this.checkCooldown(sender, senderId)) return;
 
-        if (!checkCooldown(sender, senderId)) return;
-
-        Player target = resolveTarget(sender, targetName);
+        Player target = this.resolveTarget(sender, targetName);
         if (target == null) return;
 
-        Block block = resolveTargetBlock(sender);
+        Block block = this.resolveTargetBlock(sender);
         if (block == null) return;
 
         cooldown.placeOnCooldown(senderId, MainConfig.SMITE_COOLDOWN);
 
         if (target.equals(sender)) {
             sender.getWorld().strikeLightning(block.getLocation());
-
             return;
         }
 
-        smitePlayer(target);
+        this.smitePlayer(target);
         CosmicUtil.sendSuccess(sender, LangConfig.SMITE_SMITE_OTHER_PLAYER_SUCCESS.replace("%player_name%", target.getName()));
     }
 

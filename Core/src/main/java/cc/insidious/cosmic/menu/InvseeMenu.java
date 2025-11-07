@@ -10,48 +10,45 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Objects;
 
-// "borrowed" from an older staffmode plugin I made so ignore most of ts fuck ass code
 public class InvseeMenu {
-    private final CosmicPlugin plugin;
 
-    public InvseeMenu(CosmicPlugin plugin) {
-        this.plugin = plugin;
+    private final CosmicPlugin instance;
+    private final int[] ARMOR_SLOTS = {38, 39, 41, 42};
+    private final int[] FILLER_SLOTS = {36, 37, 40, 43, 44};
+
+    public InvseeMenu(CosmicPlugin instance) {
+        this.instance = instance;
     }
 
     public void openMenu(Player viewer, Player target) {
-        SGMenu menu = plugin.getSpiGUI().create(target.getName() + "'s Inventory", 5);
+        SGMenu menu = instance.getSpiGUI().create(target.getName() + "'s Inventory", 5);
         menu.setAutomaticPaginationEnabled(false);
 
-        final ItemStack[] contents = target.getInventory().getContents();
-        for (int slot = 0; slot < 36; slot++) {
-            ItemStack item = contents[slot];
-            if (Objects.nonNull(item)) {
-                menu.setButton(slot, new SGButton(item));
-            }
-        }
+        this.fillInventory(menu, target);
+        this.fillArmor(menu, target);
 
-        final ItemStack[] armor = target.getInventory().getArmorContents();
-        for (int i = 0; i < armor.length && i < ARMOR_SLOTS.length; i++) {
-            ItemStack item = armor[i];
-            if (Objects.nonNull(item)) {
-                menu.setButton(ARMOR_SLOTS[i], new SGButton(item));
-            }
-        }
-
-        for (int fillerSlot : FILLER_SLOTS) {
-            menu.setButton(fillerSlot, FILLER_BUTTON);
-        }
+        for (int slot : FILLER_SLOTS) menu.setButton(slot, this.fillerButton);
 
         viewer.openInventory(menu.getInventory());
     }
 
-    private final SGButton FILLER_BUTTON = new SGButton(
-            new ItemBuilder(Objects.requireNonNull(XMaterial.GRAY_STAINED_GLASS_PANE.parseItem()))
-                    .name("§7")
-                    .build()
-    );
+    private void fillInventory(SGMenu menu, Player target) {
+        ItemStack[] contents = target.getInventory().getContents();
 
-    private final int[] ARMOR_SLOTS = {38, 39, 41, 42};
+        for (int slot = 0; slot < 36; slot++) {
+            if(contents[slot] == null) continue;
+            menu.setButton(slot, new SGButton(contents[slot]));
+        }
+    }
 
-    private final int[] FILLER_SLOTS = {36, 37, 40, 43, 44};
+    private void fillArmor(SGMenu menu, Player target) {
+        ItemStack[] armor = target.getInventory().getArmorContents();
+        for (int i = 0; i < Math.min(armor.length, ARMOR_SLOTS.length); i++) {
+            if(armor[i] == null) continue;
+            menu.setButton(ARMOR_SLOTS[i], new SGButton(armor[i]));
+        }
+    }
+    private final SGButton fillerButton = new SGButton(new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.parseItem())
+                .name("&7")
+                .build());
 }

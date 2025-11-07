@@ -25,9 +25,9 @@ public class SaveRunnable extends BukkitRunnable {
 
     @Override
     public void run() {
-        saveWarps();
-        saveProfiles();
-        saveSpawns();
+        this.saveWarps();
+        this.saveProfiles();
+        this.saveSpawns();
     }
 
     private void saveWarps(){

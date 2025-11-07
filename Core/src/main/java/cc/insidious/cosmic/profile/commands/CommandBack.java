@@ -36,7 +36,7 @@ public class CommandBack {
         ProfileWrapper wrapper = wrapperOpt.get();
 
         if(!wrapper.getProfile().hasLastLocation()){
-            // TODO: Make it so you cant /back into enemy territory, trials, dungeons, ruins, or end (once implemented)
+            // TODO: Add a world blacklist into proto for homes or smth
             CosmicUtil.sendError(player, LangConfig.NO_PREVIOUS_LOCATION);
             return;
         }

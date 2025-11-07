@@ -29,7 +29,7 @@ public class CommandTpa {
 
     @Command(label = "tpa", permission = "cosmic.tpa", aliases = {"tpask"})
     public void executeTpa(Player sender, @Parameter(name = "player") String targetName) {
-        Optional<Player> targetOpt = getOnlinePlayer(targetName);
+        Optional<Player> targetOpt = CosmicUtil.getPlayerByName(targetName);
         if (!targetOpt.isPresent()) return;
 
         Player target = targetOpt.get();
@@ -46,12 +46,12 @@ public class CommandTpa {
         }
 
         requests.put(target.getUniqueId(), new TeleportRequest(sender.getUniqueId(), target.getUniqueId(), false));
-        sendRequestMessages(sender, target, false);
+        this.sendRequestMessages(sender, target, false);
     }
 
     @Command(label = "tpahere", permission = "cosmic.tpahere", aliases = {"tpaskhere"})
     public void executeTpahere(Player sender, @Parameter(name = "player") String targetName) {
-        Optional<Player> targetOpt = getOnlinePlayer(targetName);
+        Optional<Player> targetOpt = CosmicUtil.getPlayerByName(targetName);
         if (!targetOpt.isPresent()) return;
 
         Player target = targetOpt.get();
@@ -68,7 +68,7 @@ public class CommandTpa {
         }
 
         requests.put(target.getUniqueId(), new TeleportRequest(sender.getUniqueId(), target.getUniqueId(), true));
-        sendRequestMessages(sender, target, true);
+        this.sendRequestMessages(sender, target, true);
     }
 
     @Command(label = "tpaccept", permission = "cosmic.tpa", aliases = {"tpyes", "tpayes"})
@@ -89,14 +89,10 @@ public class CommandTpa {
         }
 
 
-        acceptTeleport(sender, requester, request);
+        this.acceptTeleport(sender, requester, request);
     }
 
     // ----------------- Helper Methods -----------------
-
-    private Optional<Player> getOnlinePlayer(String name) {
-        return CosmicUtil.getPlayerByName(name).filter(Player::isOnline);
-    }
 
     private void sendRequestMessages(Player sender, Player target, boolean here) {
         List<String> requestMessage = here ? LangConfig.TPAHERE_RECEIVED : LangConfig.TPA_RECEIVED;

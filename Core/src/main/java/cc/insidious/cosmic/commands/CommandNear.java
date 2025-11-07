@@ -24,7 +24,7 @@ public class CommandNear implements Listener {
 
     @Command(label = "near", aliases = {"nearby"}, permission = "cosmic.near")
     public void executeNear(Player player) {
-        Map<Player, Integer> nearbyPlayers = getNearbyPlayers(player, player.getLocation());
+        Map<Player, Integer> nearbyPlayers = this.getNearbyPlayers(player, player.getLocation());
         if (nearbyPlayers.isEmpty()) {
             CosmicUtil.sendError(player, LangConfig.NO_PLAYERS_NEARBY);
             return;
@@ -39,9 +39,10 @@ public class CommandNear implements Listener {
     }
 
 
-    private Map<Player, Integer> getNearbyPlayers(Player player, Location loc) {
+    // TODO: make this more readable probably cause holy fuck its uglty
+    private Map<Player, Integer> getNearbyPlayers(Player sender, Location loc) {
         return Bukkit.getOnlinePlayers().stream()
-                .filter(p -> p != player && p.getWorld().equals(loc.getWorld()))
+                .filter(player -> player != sender && player.getWorld().equals(loc.getWorld()))
                 .map(p -> {
                     double distanceSquared = p.getLocation().distanceSquared(loc);
                     return new AbstractMap.SimpleEntry<>(p, (int) Math.sqrt(distanceSquared));

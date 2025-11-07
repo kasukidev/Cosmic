@@ -30,7 +30,7 @@ public class CosmicPlugin extends JavaPlugin {
     @Setter
     private TeleportWarmupHandler warmupManager;
 
-    // Key = receiver, Value = TeleportRequest
+    // Key = receiver FYI
     public Map<UUID, TeleportRequest> teleportRequests = ExpiringMap.builder()
             .expiration(MainConfig.TPA_EXPIRATION, TimeUnit.SECONDS)
             .build();

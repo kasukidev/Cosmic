@@ -15,7 +15,7 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 
 import java.util.function.Consumer;
 
-// NOTE: Not made by me dont yell at me scifi kys
+// NOTE: kys scifi
 public class ConfirmMenu {
     private final CosmicPlugin instance;
     private final Player player;
@@ -35,16 +35,16 @@ public class ConfirmMenu {
 
     private void openMenu(String name) {
         SGMenu menu = instance.getSpiGUI().create("Confirmation Menu", 1);
-        setupButtons(menu, name);
-        registerCloseListener();
+        this.setupButtons(menu, name);
+        this.registerCloseListener();
         player.playSound(player.getLocation(), XSound.ENTITY_BAT_TAKEOFF.get(), 1, 0.67F);
         player.openInventory(menu.getInventory());
     }
 
     private void setupButtons(SGMenu menu, String name) {
-        SGButton confirm = createActionButton(XMaterial.LIME_STAINED_GLASS_PANE, "&a&l" + name, "&7Click to confirm", onConfirm);
-        SGButton cancel = createActionButton(XMaterial.RED_STAINED_GLASS_PANE, "&c&lCANCEL", "&7Click to cancel", onCancel);
-        SGButton filler = createFillerButton();
+        SGButton confirm = this.createActionButton(XMaterial.LIME_STAINED_GLASS_PANE, "&a&l" + name, "&7Click to confirm", onConfirm);
+        SGButton cancel = this.createActionButton(XMaterial.RED_STAINED_GLASS_PANE, "&c&lCANCEL", "&7Click to cancel", onCancel);
+        SGButton filler = this.createFillerButton();
 
         for (int i = 0; i < 4; i++) menu.setButton(i, cancel);
         for (int i = 5; i < 9; i++) menu.setButton(i, confirm);

@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.HashMap;
 import java.util.Optional;
 
+// TODO: Clean up cuz it looks ugly </3
 public class CommandItem {
     private final CosmicPlugin instance;
 
@@ -33,7 +34,7 @@ public class CommandItem {
         if(amt < 0) return;
 
         ItemStack stack = item.get().parseItem();
-        giveItems(sender, stack, amt);
+        this.giveItems(sender, stack, amt);
         sender.getInventory().addItem(stack);
     }
 

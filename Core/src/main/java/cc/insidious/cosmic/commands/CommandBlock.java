@@ -25,7 +25,7 @@ public class CommandBlock {
 
     @Command(label = "block", permission = "cosmic.msg", aliases = {"ignore"})
     public void executeBlock(Player sender, @Parameter(name = "target") String targetName) {
-        handleBlockAction(sender, targetName, (wrapper, target) -> {
+        this.handleBlockAction(sender, targetName, (wrapper, target) -> {
             List<UUID> blocked = wrapper.getBlockedUUIDs();
             if (blocked.contains(target.getUniqueId())) {
                 CosmicUtil.sendError(sender, LangConfig.PLAYER_ALREADY_BLOCKED);
@@ -40,7 +40,7 @@ public class CommandBlock {
 
     @Command(label = "unblock", permission = "cosmic.msg", aliases = {"unignore"})
     public void executeUnblock(Player sender, @Parameter(name = "target") String targetName) {
-        handleBlockAction(sender, targetName, (wrapper, target) -> {
+        this.handleBlockAction(sender, targetName, (wrapper, target) -> {
             List<UUID> blocked = wrapper.getBlockedUUIDs();
             if (!blocked.contains(target.getUniqueId())) {
                 CosmicUtil.sendError(sender, LangConfig.PLAYER_NOT_BLOCKED);
@@ -53,7 +53,7 @@ public class CommandBlock {
         });
     }
 
-    // --- Helpers ---
+    // Helper Methods
     private void handleBlockAction(Player sender, String targetName, BiConsumer<ProfileWrapper, Player> action) {
         Optional<Player> targetOpt = CosmicUtil.getPlayerByName(targetName);
         if (!targetOpt.isPresent()) {

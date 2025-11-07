@@ -1,5 +1,6 @@
 package cc.insidious.cosmic.utilities;
 
+import cc.insidious.cosmic.utilities.chat.ChatUtil;
 import lombok.experimental.UtilityClass;
 import org.bukkit.ChatColor;
 
@@ -41,7 +42,10 @@ public class CC {
     return ChatColor.translateAlternateColorCodes('&', str);
   }
 
-  public List<String> chat(List<String> s) {
+  public List<String> chat(List<String> s, boolean center) {
+    if (center) return s.stream().map(CC::chat).map(ChatUtil::generate).collect(Collectors.toList());
+
     return s.stream().map(CC::chat).collect(Collectors.toList());
   }
+
 }
