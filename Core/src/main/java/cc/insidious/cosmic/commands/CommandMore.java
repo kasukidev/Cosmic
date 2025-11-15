@@ -1,6 +1,7 @@
 package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
+import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import org.bukkit.Material;
@@ -18,11 +19,11 @@ public class CommandMore {
     public void executeMore(Player player){
         ItemStack currentItem = player.getItemInHand();
         if(currentItem == null || currentItem.getType().equals(Material.AIR)){
-            CosmicUtil.sendError(player, "&cYou must hold a valid item!");
+            CosmicUtil.sendError(player, LangConfig.MORE_INVALID_ITEM);
             return;
         }
 
-        CosmicUtil.sendSuccess(player, "&aSetting your currently held item to 64x...");
+        CosmicUtil.sendSuccess(player, LangConfig.MORE_SUCCESS);
         currentItem.setAmount(64);
     }
 }

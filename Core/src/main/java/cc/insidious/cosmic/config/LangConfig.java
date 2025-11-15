@@ -227,7 +227,11 @@ public class LangConfig extends Config {
     @ConfigAnnotation(path = "socialspy.message_format")
     public static String SOCIALSPY_MESSAGE_FORMAT = "&4&l[SOCIALSPY] &7[&e%sender_name% &7-> &b%receiver_name%&7] &f%message%";
 
+    @ConfigAnnotation(path = "more.invalid_item")
+    public static String MORE_INVALID_ITEM = "%prefix% &cYou must hold a valid item!";
 
+    @ConfigAnnotation(path = "more.success")
+    public static String MORE_SUCCESS = "%prefix% &aSetting your held item to 64x...";
 
 
     public LangConfig(JavaPlugin plugin) {
