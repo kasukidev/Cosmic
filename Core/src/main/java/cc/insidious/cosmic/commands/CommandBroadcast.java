@@ -2,7 +2,6 @@ package cc.insidious.cosmic.commands;
 
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.utilities.CC;
-import cc.insidious.cosmic.utilities.chat.ChatUtil;
 import cc.insidious.fethmusmioma.annotation.Command;
 import cc.insidious.fethmusmioma.annotation.Parameter;
 import com.cryptomorin.xseries.XSound;
@@ -34,7 +33,9 @@ public class CommandBroadcast {
 
         // tbh probably could just use Bukkit#Broadcast but i wanna add sounds and atp its likeeeeeeee
         Bukkit.getOnlinePlayers().forEach(plr -> {
-            broadcastMessage.forEach(plr::sendMessage);
+            broadcastMessage.forEach(str -> {
+                player.sendMessage(str);
+            });
             plr.playSound(plr.getLocation(), XSound.ENTITY_BLAZE_HURT.get(), 1, 1);
         });
     }

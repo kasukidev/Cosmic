@@ -8,8 +8,6 @@ import com.samjakob.spigui.menu.SGMenu;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Objects;
-
 public class InvseeMenu {
 
     private final CosmicPlugin instance;

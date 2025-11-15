@@ -41,7 +41,7 @@ public class ItemBuilder {
   }
 
   public ItemBuilder setLore(List<String> lore) {
-    this.itemMeta.setLore(CC.chat(lore));
+    this.itemMeta.setLore(CC.chat(lore, false));
     return this;
   }
 

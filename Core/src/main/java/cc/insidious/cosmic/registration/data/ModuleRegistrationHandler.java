@@ -30,8 +30,6 @@ public class ModuleRegistrationHandler implements IRegistrationHandler {
                         Pair.from(ISpawnHandler.class, new SQLiteSpawnHandler(this.instance)))
                 .forEachOrdered(pair -> this.cosmicAPI.register(pair.getKey(), pair.getValue()));
 
-        // Stuff that depends on profilehandler to register :P
-
         Stream.of(Pair.from(ITeleportHandler.class, new TeleportWarmupHandler(this.instance)))
                 .forEachOrdered(pair -> this.cosmicAPI.register(pair.getKey(), pair.getValue()));
     }
