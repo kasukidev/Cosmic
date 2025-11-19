@@ -2,7 +2,7 @@ name: Cosmic
 main: cc.insidious.cosmic.CosmicPlugin
 version: 1.0-SNAPSHOT
 api-version: 1.13
-depends:
+depend:
   - Armory
 authors:
   - Insidious Development
