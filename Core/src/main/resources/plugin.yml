@@ -1,9 +1,9 @@
 name: Cosmic
+main: cc.insidious.cosmic.CosmicPlugin
 version: 1.0-SNAPSHOT
 api-version: 1.13
+depends:
+  - Armory
 authors:
   - Insidious Development
   - KasukiDev
-  - Scifi9902
-description: "The essentials plugin of RavagePvP"
-main: cc.insidious.cosmic.CosmicPlugin

@@ -1,5 +1,10 @@
 package cc.insidious.cosmic.commands;
 
+import cc.insidious.armory.api.ArmoryAPI;
+import cc.insidious.armory.api.perk.IPerkHandler;
+import cc.insidious.armory.api.perk.data.PerkType;
+import cc.insidious.armory.api.profile.IProfileHandler;
+import cc.insidious.armory.api.profile.wrapper.ProfileWrapper;
 import cc.insidious.cosmic.CosmicPlugin;
 import cc.insidious.cosmic.config.LangConfig;
 import cc.insidious.cosmic.util.CosmicUtil;
@@ -17,9 +22,13 @@ import java.util.stream.Collectors;
 
 public class CommandNear implements Listener {
     private final CosmicPlugin instance;
+    private final IPerkHandler perkHandler;
+    private final IProfileHandler profileHandler;
 
     public CommandNear(CosmicPlugin instance) {
         this.instance = instance;
+        this.profileHandler = ArmoryAPI.getInstance().get(IProfileHandler.class);
+        this.perkHandler = ArmoryAPI.getInstance().get(IPerkHandler.class);
     }
 
     @Command(label = "near", aliases = {"nearby"}, permission = "cosmic.near")
@@ -38,8 +47,6 @@ public class CommandNear implements Listener {
         player.sendMessage(CC.chat(message));
     }
 
-
-    // TODO: make this more readable probably cause holy fuck its uglty
     private Map<Player, Integer> getNearbyPlayers(Player sender, Location loc) {
         return Bukkit.getOnlinePlayers().stream()
                 .filter(player -> player != sender && player.getWorld().equals(loc.getWorld()))
@@ -48,6 +55,7 @@ public class CommandNear implements Listener {
                     return new AbstractMap.SimpleEntry<>(p, (int) Math.sqrt(distanceSquared));
                 })
                 .filter(entry -> entry.getValue() <= 200)
+                .filter(entry -> this.shouldShow(entry.getKey()))
                 .sorted(Map.Entry.comparingByValue())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
@@ -55,5 +63,19 @@ public class CommandNear implements Listener {
                         (e1, e2) -> e1,
                         LinkedHashMap::new
                 ));
+    }
+
+    private boolean shouldShow(Player player){
+        if(player.isOp()) return false;
+        if(this.hasNearPerk(player)) return false;
+
+        return true;
+    }
+
+    private boolean hasNearPerk(Player player){
+        ProfileWrapper profileWrapper = this.profileHandler.getFromCache(player.getUniqueId()).orElse(null);
+        if(profileWrapper == null) return false;
+
+        return profileWrapper.hasPerkType(this.perkHandler, PerkType.NEAR_IMMUNITY);
     }
 }

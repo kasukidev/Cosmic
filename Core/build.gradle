@@ -1,5 +1,5 @@
 plugins {
-    id 'com.github.johnrengelman.shadow' version '8.1.1'
+    id("com.gradleup.shadow") version "9.0.0-rc1"
     id 'java'
     id 'maven-publish'
     id("com.google.protobuf") version "0.9.4"
@@ -11,6 +11,11 @@ version = '1.0-SNAPSHOT'
 repositories {
     maven {
         url = 'https://jitpack.io'
+    }
+
+    maven {
+        name = "papermc"
+        url = uri("https://repo.papermc.io/repository/maven-public/")
     }
 
     maven {
@@ -45,8 +50,8 @@ compileJava.options.encoding = 'UTF-8'
 
 compileJava {
     options.encoding = 'UTF-8'
-    sourceCompatibility = 8
-    targetCompatibility = 8
+    sourceCompatibility = 21
+    targetCompatibility = 21
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -87,6 +92,9 @@ shadowJar {
     relocate('org.slf4j', 'cc.insidious.cosmic.internal.org.slf4j')
     relocate('redis.clients', 'cc.insidious.cosmic.internal.redis.clients')
     relocate('com.github.benmanes', 'cc.insidious.cosmic.internal.com.github.benmanes')
+
+    exclude 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE.txt',
+            'META-INF/NOTICE', 'META-INF/native-image/**', 'META-INF/DEPENDENCIES'
 }
 
 protobuf {
@@ -108,9 +116,10 @@ protobuf {
 dependencies {
     annotationProcessor('org.projectlombok:lombok:1.18.36')
     compileOnly('org.projectlombok:lombok:1.18.36')
-    compileOnly('org.spigotmc:spigot-api:1.8-R0.1-SNAPSHOT')
+    compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
+    compileOnly('cc.insidious.armory:API:1.0-SNAPSHOT')
     implementation 'com.samjakob:SpiGUI:1.4.1'
-    implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0-SNAPSHOT')
+    implementation('cc.insidious.fethmusmioma:FethmusMioma:1.0.1-SNAPSHOT')
     implementation('cc.insidious.config:spigot:1.0-SNAPSHOT')
     implementation('com.github.cryptomorin:XSeries:13.2.0')
     implementation('org.jetbrains:annotations:24.1.0')
